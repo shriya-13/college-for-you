@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegeForYou — Find Your Engineering College</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F8BMS18R06"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F8BMS18R06');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal-900: #0a2e2a; --teal-800: #0f4a43; --teal-700: #156158;
+    --teal-600: #1d7a6e; --teal-500: #29a090; --teal-400: #4abfb0;
+    --teal-200: #a8e6df; --teal-100: #d4f3ef; --teal-50: #edfaf8;
+    --cream-100: #faf7f2; --cream-200: #f5efe4; --cream-300: #ede4d4;
+    --amber-500: #d97706; --amber-400: #f59e0b; --amber-300: #fcd34d; --amber-100: #fef3c7;
+    --text-dark: #0d1f1e; --text-mid: #2d4a47; --text-muted: #5a7a76; --text-light: #8fa8a5;
+    --border: rgba(21,97,88,0.12); --border-hover: rgba(21,97,88,0.25);
+    --card-bg: #ffffff;
+    --iit-color:#1d7a6e; --iit-bg:#edfaf8;
+    --central-color:#185fa5; --central-bg:#e6f1fb;
+    --state-color:#3b6d11; --state-bg:#eaf3de;
+    --private-color:#854f0b; --private-bg:#faeeda;
+    --my-color:#993556; --my-bg:#fbeaf0;
+    --options-color:#4f46e5; --options-bg:#e0e7ff;
+    --josaa-color:#d97706; --josaa-bg:#fef3c7;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream-100); color:var(--text-dark); min-height:100vh; }
+
+  /* HEADER */
+  header { position:sticky; top:0; z-index:100; background:var(--teal-900); border-bottom:1px solid rgba(255,255,255,0.06); }
+  .hdr { max-width:1280px; margin:0 auto; padding:0 1.5rem; height:58px; display:flex; align-items:center; gap:1.5rem; }
+  .logo { font-family:'Sora',sans-serif; font-weight:700; font-size:1.2rem; color:#fff; letter-spacing:-0.02em; white-space:nowrap; flex-shrink:0; }
+  .logo span { color:var(--amber-400); }
+  
+  /* SEARCH BAR */
+  .hdr-search { flex:1; max-width:420px; position:relative; }
+  .hdr-search input { width:100%; background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:7px 14px 7px 38px; font-family:'DM Sans',sans-serif; font-size:0.85rem; color:#fff; outline:none; transition:all 0.2s; }
+  .hdr-search input::placeholder { color:rgba(255,255,255,0.38); }
+  .hdr-search input:focus { background:rgba(255,255,255,0.14); border-color:var(--teal-400); }
+  .hdr-search svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; stroke:rgba(255,255,255,0.38); }
+  
+  .hdr-right { margin-left:auto; }
+  .mylist-btn { display:flex; align-items:center; gap:6px; background:var(--amber-400); color:var(--teal-900); border:none; border-radius:8px; padding:7px 13px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.8rem; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+  .mylist-btn:hover { background:var(--amber-300); }
+  .mylist-count { background:var(--teal-900); color:var(--amber-400); font-size:0.68rem; font-weight:700; border-radius:999px; padding:1px 7px; min-width:18px; text-align:center; }
+
+  /* HERO */
+  .hero { background:var(--teal-900); padding:3rem 1.5rem 2.2rem; text-align:center; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(42,160,144,0.16) 0%,transparent 70%); pointer-events:none; }
+  .hero-badges-wrap { display:flex; flex-wrap: wrap; align-items:center; justify-content:center; gap:10px; margin-bottom:1.5rem; position:relative; z-index:2; }
+  .hero-eyebrow { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:999px; background:rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); }
+  .hero h1 { font-family:'Sora',sans-serif; font-size:clamp(1.7rem,4vw,2.8rem); font-weight:700; color:#fff; letter-spacing:-0.03em; line-height:1.15; margin-bottom:0.6rem; position:relative; z-index:2; }
+  .hero h1 em { color:var(--amber-400); font-style:normal; }
+  .hero-sub { font-size:0.95rem; color:rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; position:relative; z-index:2; }
+
+  /* TABS */
+  .tabs-wrap { max-width:1280px; margin:0 auto; padding:1.75rem 1.5rem 0; }
+  .tabs { display:flex; gap:3px; background:var(--cream-200); border-radius:11px; padding:4px; width:fit-content; flex-wrap:wrap; }
+  .tab-btn { padding:7px 16px; border:none; background:transparent; border-radius:7px; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500; color:var(--text-muted); cursor:pointer; white-space:nowrap; transition:all 0.16s; display:flex; align-items:center; gap:6px; }
+  .tab-btn:hover { color:var(--text-dark); background:rgba(255,255,255,0.65); }
+  .tab-btn.active { background:#fff; color:var(--text-dark); font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,0.1); }
+  .tab-btn.active.tab-iit { color:var(--iit-color); }
+  .tab-btn.active.tab-central { color:var(--central-color); }
+  .tab-btn.active.tab-state { color:var(--state-color); }
+  .tab-btn.active.tab-private { color:var(--private-color); }
+  .tab-btn.active.tab-options { color:var(--options-color); }
+  .tab-btn.active.tab-my { color:var(--my-color); }
+  .tdot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+  /* MAIN CTA BUTTON */
+  .tab-btn-cta { background: var(--options-color); color: #fff !important; font-size: 0.95rem; padding: 12px 28px; border-radius: 10px; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); font-weight: 600; letter-spacing: 0.01em; justify-content: center; transition: all 0.2s ease; border: none; margin-top: 4px; }
+  .tab-btn-cta svg { width: 18px; height: 18px; }
+  .tab-btn-cta:hover { background: #4338ca; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45); }
+  .tab-btn-cta.active { background: #3730a3; box-shadow: inset 0 3px 8px rgba(0,0,0,0.2); transform: translateY(1px); }
+
+  /* SECTION HEADER */
+  .sec-hdr { max-width:1280px; margin:0 auto; padding:1.6rem 1.5rem 0.8rem; display:flex; align-items:flex-end; gap:1rem; flex-wrap:wrap; }
+  .sec-title { font-family:'Sora',sans-serif; font-size:1.2rem; font-weight:600; color: var(--text-dark); margin-bottom: 2px;}
+  .sec-desc { font-size:0.85rem; color:var(--text-muted); }
+  .cnt-badge { font-size:0.75rem; font-weight:600; padding:4px 10px; border-radius:999px; margin-left:auto; }
+
+  /* FILTER BAR */
+  .filter-bar { max-width:1280px; margin:0 auto; padding:0 1.5rem 0.9rem; display:flex; gap:6px; flex-wrap:wrap; }
+  .fpill { font-size:0.75rem; font-weight:500; padding:5px 14px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--text-muted); cursor:pointer; transition:all 0.14s; }
+  .fpill:hover, .fpill.active { background:var(--teal-900); color:#fff; border-color:var(--teal-900); }
+
+  /* PREDICTOR FORM & TABS */
+  .predictor-wrap { max-width:1280px; margin:0 auto; padding:0 1.5rem 1rem; }
+  .predictor-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.5rem; box-shadow:0 4px 15px rgba(0,0,0,0.03); }
+  .pred-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; align-items:end; margin-bottom: 12px; }
+  .fg { display:flex; flex-direction:column; gap:6px; }
+  .fg label { font-size:0.8rem; font-weight:600; color:var(--text-mid); }
+  .fg select, .fg input { padding:10px 14px; border:1px solid var(--border-hover); border-radius:8px; font-family:inherit; font-size:0.9rem; color:var(--text-dark); outline:none; transition:border-color 0.2s; background:#fff;}
+  .fg select:focus, .fg input:focus { border-color:var(--teal-500); }
+  .btn-pred { background:var(--options-color); color:#fff; border:none; border-radius:8px; padding:11px 20px; font-weight:600; cursor:pointer; transition:background 0.2s; height: 41px; display:flex; align-items:center; justify-content:center; gap:6px; width: 100%;}
+  .btn-pred:hover { background:#4338ca; }
+  .btn-pred:disabled { background: #94a3b8; cursor: not-allowed; }
+  
+  .btn-ghost { background: transparent; border: 1px dashed var(--border-hover); color: var(--options-color); border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .btn-ghost:hover { background: var(--options-bg); border-color: var(--options-color); }
+
+  .opt-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .opt-sub-tabs { margin-bottom: 0; }
+  .opt-sort select { padding: 8px 12px; border: 1px solid var(--border-hover); border-radius: 8px; font-family: inherit; font-size: 0.85rem; color: var(--text-dark); background: #fff; cursor: pointer; outline: none; font-weight: 500; }
+  .opt-sort select:focus { border-color: var(--options-color); }
+
+  /* ONBOARDING POPUP */
+  .onboarding-overlay { position:fixed; inset:0; background:rgba(10,46,42,0.5); display:flex; align-items:center; justify-content:center; z-index:9999; animation:fadeIn 0.3s ease; backdrop-filter:blur(2px); }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .onboarding-modal { background:linear-gradient(135deg, #ffffff 0%, #f5efe4 100%); border-radius:20px; padding:2.5rem; max-width:520px; width:90%; box-shadow:0 20px 60px rgba(10,46,42,0.25); animation:slideUp 0.4s ease; position:relative; overflow:hidden; }
+  @keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  .onboarding-modal::before { content:''; position:absolute; top:-50%; right:-50%; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(42,160,144,0.08) 0%, transparent 70%); pointer-events:none; }
+  .modal-header { margin-bottom:1.8rem; position:relative; z-index:2; }
+  .modal-step-num { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--teal-500), var(--teal-600)); color:#fff; font-weight:700; font-size:1rem; margin-bottom:0.8rem; }
+  .modal-title { font-family:'Sora',sans-serif; font-size:1.5rem; font-weight:700; color:var(--text-dark); margin-bottom:0.6rem; }
+  .modal-desc { font-size:0.95rem; color:var(--text-muted); line-height:1.6; }
+  
+  .modal-content { position:relative; z-index:2; margin-bottom:2rem; }
+  .feature-highlight { background:var(--teal-50); border:1.5px solid var(--teal-200); border-radius:12px; padding:1.2rem; margin-top:1.2rem; }
+  .feature-highlight-title { font-weight:600; color:var(--text-dark); font-size:0.9rem; margin-bottom:0.4rem; display:flex; align-items:center; gap:6px; }
+  .feature-highlight-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.5; }
+  
+  .visual-demo { background:#fff; border-radius:10px; padding:1rem; margin-top:1rem; border:1px solid var(--teal-100); text-align:center; }
+  .visual-demo-text { font-size:0.8rem; color:var(--text-muted); font-weight:500; margin-bottom:0.6rem; }
+  .demo-icon { font-size:2rem; margin:0.4rem 0; }
+  
+  .modal-footer { display:flex; gap:0.8rem; justify-content:flex-end; position:relative; z-index:2; }
+  .btn-secondary { background:var(--cream-200); color:var(--text-dark); border:none; border-radius:8px; padding:11px 20px; font-weight:600; cursor:pointer; transition:all 0.2s; font-size:0.9rem; }
+  .btn-secondary:hover { background:var(--cream-300); }
+  .btn-primary-modal { background:linear-gradient(135deg, var(--teal-500), var(--teal-600)); color:#fff; border:none; border-radius:8px; padding:11px 24px; font-weight:600; cursor:pointer; transition:all 0.2s; font-size:0.9rem; box-shadow:0 4px 12px rgba(29,122,110,0.3); }
+  .btn-primary-modal:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,122,110,0.4); }
+  .btn-primary-modal:active { transform:translateY(0); }
+  
+  .progress-dots { display:flex; gap:0.5rem; justify-content:center; margin-top:1.5rem; position:relative; z-index:2; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--cream-300); transition:all 0.3s; }
+  .dot.active { background:var(--teal-500); width:24px; border-radius:999px; }
+
+  /* GRID */
+  .grid { max-width:1280px; margin:0 auto; padding:0 1.5rem 3rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.2rem; }
+
+  /* CARD */
+  .card { background:var(--card-bg); border:1px solid var(--border); border-radius:15px; position:relative; display:flex; flex-direction:column; transition:transform 0.22s ease,box-shadow 0.22s ease; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(10,46,42,0.13); border-color:var(--border-hover); z-index: 5; }
+  
+  .card-img { height:130px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; position:relative; border-top-left-radius: 14px; border-top-right-radius: 14px; overflow: hidden; }
+  .rank-badge { position:absolute; top:10px; left:10px; font-size:0.65rem; font-weight:700; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.55); color:#fff; letter-spacing:0.04em; backdrop-filter: blur(4px); }
+  
+  .plus-btn { position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.55); background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem; color:var(--text-mid); transition:all 0.16s; box-shadow:0 2px 5px rgba(0,0,0,0.15); line-height:1; font-weight:500; z-index: 11; }
+  .plus-btn:hover { background:#fff; transform:scale(1.1); }
+  .plus-btn.added { background:var(--amber-400); border-color:var(--amber-300); color:var(--teal-900); font-size:0.9rem; font-weight:700; }
+  .plus-btn.added:hover { background:var(--amber-300); }
+  
+  .card-body { padding:1rem; flex:1; display:flex; flex-direction:column; gap:0.7rem; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;}
+  .card-name { font-family:'Sora',sans-serif; font-size:1rem; font-weight:600; color:var(--text-dark); line-height:1.25; }
+  .card-loc { font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; margin-top: 4px; }
+  
+  /* STATS */
+  .card-stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; }
+  .cstat { background:var(--cream-100); border-radius:8px; padding:6px 8px; border:1px solid var(--border); text-align: center;}
+  .cstat.highlight { background: var(--teal-50); border-color: rgba(41, 160, 144, 0.3); }
+  .cstat-lbl { font-size:0.58rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.02em; margin-bottom:2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+  .cstat-val { font-size:0.75rem; font-weight:700; color:var(--teal-900); }
+  .cstat-sub { font-size: 0.55rem; color: var(--text-light); display: block; margin-top: 1px;}
+
+  .pills { display:flex; flex-wrap:wrap; gap:5px; margin-top: auto; }
+  .pill { font-size:0.65rem; font-weight:600; padding:3px 8px; border-radius:999px; border:1px solid transparent; }
+  .pill-course { background:var(--cream-200); color:var(--text-muted); border-color:var(--border); }
+  
+  .card[data-tab="iit"] .pill-cat { background:var(--iit-bg); color:var(--iit-color); border-color:rgba(29,122,110,0.2); }
+  .card[data-tab="central"] .pill-cat { background:var(--central-bg); color:var(--central-color); border-color:rgba(24,95,165,0.2); }
+  .card[data-tab="state"] .pill-cat { background:var(--state-bg); color:var(--state-color); border-color:rgba(59,109,17,0.2); }
+  .card[data-tab="private"] .pill-cat { background:var(--private-bg); color:var(--private-color); border-color:rgba(133,79,11,0.2); }
+  .card[data-tab="options"] .pill-cat { background:var(--options-bg); color:var(--options-color); border-color:rgba(79,70,229,0.2); }
+  .card[data-tab="my"] .pill-cat { background:var(--my-bg); color:var(--my-color); border-color:rgba(153,53,86,0.2); }
+  .pill-josaa { background: var(--josaa-bg); color: var(--josaa-color); border-color: rgba(217, 119, 6, 0.2); }
+
+  /* DROPDOWN BRANCH BLOCKS */
+  .branch-details { margin-top: 8px; background: var(--cream-100); border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
+  .branch-details summary { padding: 8px 12px; font-size: 0.75rem; font-weight: 600; color: var(--teal-800); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .branch-details summary::-webkit-details-marker { display: none; }
+  .branch-details summary::after { content: '▼'; font-size: 0.6rem; transition: transform 0.2s ease; }
+  .branch-details[open] summary::after { transform: rotate(180deg); }
+  .branch-details[open] summary { border-bottom: 1px solid var(--border); }
+  
+  .branch-list { padding: 8px; display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
+  .branch-list::-webkit-scrollbar { width: 4px; }
+  .branch-list::-webkit-scrollbar-track { background: transparent; }
+  .branch-list::-webkit-scrollbar-thumb { background: rgba(21,97,88,0.2); border-radius: 4px; }
+  
+  .branch-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: #fff; border: 1px solid var(--border); border-radius: 6px; gap: 8px; transition: all 0.15s; }
+  
+  /* Branch Visual States */
+  .branch-item:hover { background: var(--teal-50); }
+  .branch-item.translucent { opacity: 0.45; border: 1px dashed var(--border-hover); background: transparent; }
+  .branch-item.saved { border-color: var(--amber-400); background: var(--amber-50); }
+  
+  .branch-item .b-name { font-size: 0.7rem; font-weight: 600; color: var(--text-dark); line-height: 1.3; flex: 1; }
+  .branch-item .b-rank { font-size: 0.7rem; font-weight: 700; color: var(--options-color); white-space: nowrap; text-align: right; }
+  
+  /* Branch Plus Button */
+  .b-add-btn { background: rgba(0,0,0,0.06); border: none; width: 24px; height: 24px; border-radius: 5px; cursor: pointer; color: var(--text-muted); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s; flex-shrink: 0; }
+  .b-add-btn:hover { background: var(--teal-200); color: var(--teal-900); }
+  .branch-item.saved .b-add-btn { background: var(--amber-400); color: var(--teal-900); }
+  .branch-item.translucent .b-add-btn { opacity: 0.6; }
+
+  .card-footer { padding:0.7rem 1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items: center; background: #fafafa; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+  .view-link { font-size:0.78rem; font-weight:600; color:var(--teal-600); text-decoration:none; display:flex; align-items:center; gap:4px; transition:color 0.14s,gap 0.14s; cursor: pointer;}
+  .view-link:hover { color:var(--teal-500); gap:7px; }
+
+  /* ENHANCED NOTES UI */
+  .note-btn { background: transparent; border: none; color: var(--amber-500); font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: color 0.2s; }
+  .note-btn:hover { color: var(--amber-600); }
+  .card-note-area { margin-top: 10px; display: none; }
+  .card-note-wrapper { border: 1px solid #fde68a; border-radius: 8px; background: #fffcf0; overflow: hidden; transition: border-color 0.2s; }
+  .card-note-wrapper:focus-within { border-color: #fbbf24; }
+  .editor-toolbar { display: flex; gap: 0; border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.02); }
+  .editor-toolbar button { background: transparent; border: none; border-right: 1px solid rgba(0,0,0,0.05); padding: 6px 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--text-dark); transition: background 0.1s;}
+  .editor-toolbar button:hover { background: rgba(0,0,0,0.05); }
+  .card-note-input { width: 100%; min-height: 50px; padding: 10px 12px; font-family: inherit; font-size: 0.8rem; color: var(--text-dark); outline: none; border: none; background: transparent; overflow: auto; resize: vertical; }
+  .card-note-input[data-placeholder]:empty:before { content: attr(data-placeholder); color: #d9b964; cursor: text; }
+
+  /* EMPTY */
+  .empty { max-width:1280px; margin:0 auto; padding:4rem 1.5rem; text-align:center; }
+  .empty-emo { font-size:2.8rem; margin-bottom:0.9rem; }
+  .empty-t { font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:600; color:var(--text-mid); margin-bottom:0.4rem; }
+  .empty-d { font-size:0.85rem; color:var(--text-muted); }
+
+  /* MODALS & TOAST */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); }
+  .modal-box { background: #fff; padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.5rem; }
+  .btn-modal { padding: 9px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem;}
+  .btn-modal.yes { background: var(--teal-900); color: #fff; }
+  .btn-modal.skip { background: var(--cream-200); color: var(--text-dark); }
+
+  /* FLOATING FEEDBACK BUTTON */
+  .floating-feedback-btn {
+    position: fixed; bottom: 20px; right: 20px; background: var(--options-color); color: #fff;
+    border: none; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transition: all 0.2s; z-index: 999;
+  }
+  .floating-feedback-btn:hover { background: #4338ca; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4); }
+
+  /* TOAST NOTIFICATION */
+  .toast {
+    position: fixed; bottom: 80px; right: 20px; background: var(--teal-900); color: #fff;
+    padding: 12px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-weight: 500; font-size: 0.9rem; z-index: 2000;
+    opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  .tab-section { display:none; }
+  .tab-section.active { display:block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  footer { background:var(--teal-900); color:rgba(255,255,255,0.4); text-align:center; font-size:0.8rem; padding:1.5rem; padding-bottom: 5rem; }
+  footer span { color:var(--amber-400); font-weight: 500;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">College<span>ForYou</span></div>
+    
+    <div class="hdr-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search college name...">
+    </div>
+
+    <div class="hdr-right">
+      <button class="mylist-btn" onclick="switchTab('my')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        My List <span class="mylist-count" id="myCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-badges-wrap">
+    <span class="hero-eyebrow" style="color: var(--amber-400);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      Uses Strictly JoSAA 2025 Data-Updated
+    </span>
+    <span class="hero-eyebrow" style="color: var(--teal-900); background: #fff; border-color: transparent;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      130+ Institutes
+    </span>
+    <span class="hero-eyebrow" style="color: var(--teal-200);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+      MHT-CET CAP Data Uploaded
+    </span>
+  </div>
+  <h1>Compare Cutoffs &amp; <em>Find Your College</em></h1>
+  <p class="hero-sub">View previous year Opening &amp; Closing Ranks (OR-CR), fees, and placement data for IITs, NITs, IIITs, GFTIs and Top Private Colleges.</p>
+</div>
+
+<div class="tabs-wrap" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+  <div class="tabs">
+    <button class="tab-btn tab-iit" onclick="switchTab('iit')"><span class="tdot" style="background:var(--iit-color)"></span>IITs / NITs / IIITs</button>
+    <button class="tab-btn tab-central" onclick="switchTab('central')"><span class="tdot" style="background:var(--central-color)"></span>Central / GFTIs</button>
+    <button class="tab-btn tab-state" onclick="switchTab('state')"><span class="tdot" style="background:var(--state-color)"></span>State Gov</button>
+    <button class="tab-btn tab-private" onclick="switchTab('private')"><span class="tdot" style="background:var(--private-color)"></span>Private</button>
+    <button class="tab-btn tab-options active" onclick="switchTab('options')"><span class="tdot" style="background:var(--options-color)"></span>Find My Options</button>
+    <button class="tab-btn tab-my" onclick="switchTab('my')"><span class="tdot" style="background:var(--my-color)"></span>My List ★</button>
+  </div>
+</div>
+
+<div class="tab-section" id="sec-iit">
+  <div class="sec-hdr">
+    <div><div class="sec-title">IITs, NITs &amp; IIITs</div><div class="sec-desc">Admissions strictly through JoSAA based on JEE Advanced/Main ranks</div></div>
+    <span class="cnt-badge" style="background:var(--iit-bg);color:var(--iit-color)">43 Institutes</span>
+  </div>
+  <div class="filter-bar">
+    <button class="fpill active" onclick="filterCards(this,'iit','all')">All</button>
+    <button class="fpill" onclick="filterCards(this,'iit','IIT')">IITs</button>
+    <button class="fpill" onclick="filterCards(this,'iit','NIT')">NITs</button>
+    <button class="fpill" onclick="filterCards(this,'iit','IIIT')">IIITs</button>
+  </div>
+  <div class="grid" id="grid-iit"></div>
+</div>
+
+<div class="tab-section" id="sec-central">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Central Universities &amp; GFTIs</div><div class="sec-desc">Government Funded Technical Institutes participating in JoSAA/CSAB</div></div>
+    <span class="cnt-badge" style="background:var(--central-bg);color:var(--central-color)">11 Institutes</span>
+  </div>
+  <div class="grid" id="grid-central"></div>
+</div>
+
+<div class="tab-section" id="sec-state">
+  <div class="sec-hdr">
+    <div><div class="sec-title">State Government & Top Private</div><div class="sec-desc">Admissions via State CETs (MHT-CET, TNEA, etc.) and JEE Main</div></div>
+    <span class="cnt-badge" style="background:var(--state-bg);color:var(--state-color)">36 Institutes</span>
+  </div>
+  <div class="filter-bar">
+    <button class="fpill active" onclick="filterCards(this,'state','all')">All State</button>
+    <button class="fpill" onclick="filterCards(this,'state','MH')">Maharashtra (MH)</button>
+    <button class="fpill" onclick="filterCards(this,'state','Other')">Other States</button>
+  </div>
+  <div class="grid" id="grid-state"></div>
+</div>
+
+<div class="tab-section" id="sec-private">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Private Colleges</div><div class="sec-desc">Admissions via institutional exams (BITSAT, VITEEE) or JEE Main</div></div>
+    <span class="cnt-badge" style="background:var(--private-bg);color:var(--private-color)">8 Institutes</span>
+  </div>
+  <div class="grid" id="grid-private"></div>
+</div>
+
+<!-- ========================= OPTIONS / PREDICTOR TAB ========================= -->
+<div class="tab-section active" id="sec-options">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Most Probable Options</div><div class="sec-desc">Input your category and ranks below to cross-check against our backend database and find your eligible colleges and branches.</div></div>
+  </div>
+  
+  <div class="predictor-wrap">
+    <form class="predictor-card" id="predictorForm" onsubmit="calculateOptions(event)">
+      <!-- Global Category & Gender -->
+      <div class="pred-grid" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 15px;">
+        <div class="fg">
+          <label>Category</label>
+          <select id="opt-cat" onchange="updateExamLabels()">
+            <option value="Open">Open (General)</option>
+            <option value="GEN-EWS">GEN-EWS</option>
+            <option value="OBC">OBC-NCL</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Gender Pool</label>
+          <select id="opt-gen">
+            <option value="Neutral">Gender-Neutral</option>
+            <option value="Female">Female-only (Supernumerary)</option>
+          </select>
+        </div>
+        <!-- HS/OS QUOTA SUPPORT: Home State Dropdown -->
+        <div class="fg">
+          <label>Home State</label>
+          <select id="opt-state">
+            <option value="None">None / Outside India</option>
+            <option value="AP">Andhra Pradesh</option>
+            <option value="AR">Arunachal Pradesh</option>
+            <option value="AS">Assam</option>
+            <option value="BR">Bihar</option>
+            <option value="CG">Chhattisgarh</option>
+            <option value="DL">Delhi</option>
+            <option value="GA">Goa</option>
+            <option value="GJ">Gujarat</option>
+            <option value="HR">Haryana</option>
+            <option value="HP">Himachal Pradesh</option>
+            <option value="JH">Jharkhand</option>
+            <option value="KA">Karnataka</option>
+            <option value="KL">Kerala</option>
+            <option value="MP">Madhya Pradesh</option>
+            <option value="MH">Maharashtra</option>
+            <option value="MN">Manipur</option>
+            <option value="ML">Meghalaya</option>
+            <option value="MZ">Mizoram</option>
+            <option value="NL">Nagaland</option>
+            <option value="OD">Odisha</option>
+            <option value="PB">Punjab</option>
+            <option value="RJ">Rajasthan</option>
+            <option value="SK">Sikkim</option>
+            <option value="TN">Tamil Nadu</option>
+            <option value="TS">Telangana</option>
+            <option value="TR">Tripura</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="UK">Uttarakhand</option>
+            <option value="WB">West Bengal</option>
+            <option value="AN">Andaman and Nicobar</option>
+            <option value="CH">Chandigarh</option>
+            <option value="DN">Dadra & Nagar Haveli</option>
+            <option value="JK">Jammu and Kashmir</option>
+            <option value="LA">Ladakh</option>
+            <option value="LD">Lakshadweep</option>
+            <option value="PY">Puducherry</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom: 10px;">
+        Enter Your Ranks/Scores
+      </div>
+      
+      <!-- Dynamic Exam Rows -->
+      <div id="exam-rows-container">
+        <!-- Populated dynamically by JS -->
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="btn-ghost" onclick="addExamRow()">+ Add another exam score</button>
+        <button type="submit" class="btn-pred">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span id="btn-pred-text">Predict My Colleges</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div id="opt-results-area" style="display:none; padding-top: 1rem;">
+    <div class="opt-controls" style="max-width: 1280px; margin: 0 auto 1.5rem; padding: 0 1.5rem 1rem;">
+      <div class="tabs opt-sub-tabs">
+        <button class="tab-btn opt-sub-btn active" data-target="iit" onclick="switchOptSubTab('iit')"><span class="tdot" style="background:var(--iit-color)"></span>IITs / NITs</button>
+        <button class="tab-btn opt-sub-btn" data-target="central" onclick="switchOptSubTab('central')"><span class="tdot" style="background:var(--central-color)"></span>Central / GFTIs</button>
+        <button class="tab-btn opt-sub-btn" data-target="state" onclick="switchOptSubTab('state')"><span class="tdot" style="background:var(--state-color)"></span>State</button>
+        <button class="tab-btn opt-sub-btn" data-target="private" onclick="switchOptSubTab('private')"><span class="tdot" style="background:var(--private-color)"></span>Private</button>
+      </div>
+      <div class="opt-sort">
+        <select id="opt-sort-select" onchange="renderSortedResults()">
+          <option value="college">Sort by College (Toughest CSE cutoff first)</option>
+          <option value="branch">Sort by Branch (Toughest branch available first)</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="grid opt-sub-grid" id="grid-opt-iit"></div>
+    <div class="grid opt-sub-grid" id="grid-opt-central" style="display:none;"></div>
+    <div class="grid opt-sub-grid" id="grid-opt-state" style="display:none;"></div>
+    <div class="grid opt-sub-grid" id="grid-opt-private" style="display:none;"></div>
+  </div>
+
+  <div class="empty" id="empty-options" style="padding-top:2rem;">
+    <div class="empty-emo">🎯</div>
+    <div class="empty-t">Find your matches</div>
+    <div class="empty-d">Enter your details above and we'll securely cross-check our database.</div>
+  </div>
+</div>
+
+<div class="tab-section" id="sec-my">
+  <div class="sec-hdr">
+    <div><div class="sec-title">My Seat Matrix List</div><div class="sec-desc">Colleges you've saved to compare cutoffs and details</div></div>
+    <span class="cnt-badge" style="background:var(--my-bg);color:var(--my-color)" id="myBadge">0 saved</span>
+  </div>
+  
+  <div class="opt-controls" id="my-list-controls" style="max-width: 1280px; margin: 0 auto 1.5rem; padding: 0 1.5rem 1rem; display: none;">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <select class="fpill" id="my-cat-filter" onchange="renderMyList()" style="outline: none;">
+        <option value="All">All College Types</option>
+        <option value="IIT">IITs</option>
+        <option value="NIT">NITs</option>
+        <option value="IIIT">IIITs</option>
+        <option value="GFTI">Central / GFTIs</option>
+        <option value="State">State Gov / Top MH</option>
+        <option value="Private">Private</option>
+      </select>
+      <select class="fpill" id="my-branch-filter" onchange="renderMyList()" style="outline: none;">
+        <option value="All">All Branches</option>
+        <option value="CSE">Computer/IT/AI</option>
+        <option value="ECE">Electronics/VLSI</option>
+        <option value="Electrical">Electrical/EEE</option>
+        <option value="Mech">Mech/Aero/Auto</option>
+        <option value="Civil">Civil/Chemical</option>
+        <option value="Other">Metallurgy/Mining/Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="grid-my"></div>
+  <div class="empty" id="empty-my">
+    <div class="empty-emo">📋</div>
+    <div class="empty-t">Your target list is empty</div>
+    <div class="empty-d">Click the <strong>+</strong> on any college branch to shortlist and compare OR-CRs</div>
+  </div>
+</div>
+
+<footer>© 2026 <span>CollegeForYou</span> — Data is indicative. Verify OR-CR on official JoSAA/CSAB portals.</footer>
+
+
+<!-- ========================= WELCOME MODAL ========================= -->
+<div id="welcome-modal-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 9999; backdrop-filter: blur(4px);">
+  <div style="background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); max-width: 480px; width: 100%; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="padding: 1.75rem 1.75rem 1.25rem;">
+      <span style="font-size: 12px; font-weight: 600; background: #FAECE7; color: #993C1D; padding: 4px 12px; border-radius: 999px;">Not a predictor</span>
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 12px 0 4px;">Welcome to CollegeForYou</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Real JoSAA cutoffs. No guesswork.</p>
+    </div>
+
+    <div style="padding: 0 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 12px;">
+      
+      <!-- Feature 1: Seat Matrix -->
+      <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--cream-100);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <div>
+          <p style="font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 0 0 2px;">Cross-Check Ranks</p>
+          <p style="font-size: 12px; color: var(--text-muted); margin: 0;">We query actual past database values. This is not AI or predictive modeling.</p>
+        </div>
+      </div>
+
+      <!-- Feature 2: Notes -->
+      <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--cream-100);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        <div>
+          <p style="font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 0 0 2px;">Notes on any college</p>
+          <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Jot thoughts about placements, campus, anything — saved alongside the data.</p>
+        </div>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-muted); margin: 4px 0 0; line-height: 1.5; display: flex; gap: 6px; align-items: flex-start;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        Always verify cutoffs on official JoSAA/CSAB portals before making decisions.
+      </p>
+    </div>
+
+    <div style="padding: 1rem 1.75rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; background: #fafafa;">
+      <button onclick="closeWelcomeModal()" style="background: var(--teal-900); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;">I Understand, Let's Go</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL FOR UNMAPPED EXAMS -->
+<div class="modal-overlay" id="missing-exam-modal">
+  <div class="modal-box" style="text-align: center;">
+    <div style="font-size: 2.5rem; margin-bottom: 10px;">🚧</div>
+    <h3 style="font-family: 'Sora', sans-serif; font-size: 1.1rem; color: var(--teal-900); margin-bottom: 8px;">Exam Data Not Uploaded Yet</h3>
+    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">We haven't uploaded the cutoffs for <strong id="missing-exam-name" style="color: var(--options-color);"></strong> yet. Would you like us to prioritize adding this data?</p>
+    <div class="modal-btns" style="justify-content: center;">
+      <button class="btn-modal skip" onclick="closeMissingExamModal()">Skip for now</button>
+      <button class="btn-modal yes" onclick="requestExamAddition()">Yes, add it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FOR GENERAL FEEDBACK -->
+<div class="modal-overlay" id="feedback-modal">
+  <div class="modal-box" style="text-align: center;">
+    <div style="font-size: 2.2rem; margin-bottom: 10px;">💡</div>
+    <h3 style="font-family: 'Sora', sans-serif; font-size: 1.1rem; color: var(--teal-900); margin-bottom: 8px;">Send Feedback</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">Spot a bug? Want a specific college added? Let us know!</p>
+    <textarea id="feedback-text" rows="4" style="width: 100%; border: 1px solid var(--border-hover); border-radius: 8px; padding: 10px; font-family: inherit; font-size: 0.85rem; margin-bottom: 15px; resize: vertical; outline: none;" placeholder="Type your feedback here..."></textarea>
+    <div class="modal-btns" style="justify-content: center;">
+      <button class="btn-modal skip" onclick="closeFeedbackModal()">Cancel</button>
+      <button class="btn-modal yes" onclick="submitFeedback()">Send Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING FEEDBACK BUTTON -->
+<button class="floating-feedback-btn" onclick="openFeedbackModal()">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  Feedback
+</button>
+
+<!-- UI TOAST NOTIFICATION -->
+<div id="toast" class="toast">Action completed!</div>
+
+<script>
+const colleges = [
+  // IIT/NIT/IIIT (JoSAA Participants)
+  {id:1,tab:'iit',sub:'IIT',emo:'🎓',name:'IIT Bombay',city:'Mumbai',state:'MH',place:'₹22 LPA',fees:'₹2.2L/yr',cutoff:'67',exam:'JEE Adv',rank:'NIRF #3',cat:'IIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#0f4a43,#1d7a6e)'},
+  {id:2,tab:'iit',sub:'IIT',emo:'🏛️',name:'IIT Delhi',city:'New Delhi',state:'DL',place:'₹24 LPA',fees:'₹2.2L/yr',cutoff:'118',exam:'JEE Adv',rank:'NIRF #2',cat:'IIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#093a6b,#185fa5)'},
+  {id:3,tab:'iit',sub:'IIT',emo:'🔬',name:'IIT Madras',city:'Chennai',state:'TN',place:'₹20 LPA',fees:'₹2.2L/yr',cutoff:'148',exam:'JEE Adv',rank:'NIRF #1',cat:'IIT',josaa:true,courses:['B.Tech','BS','Dual'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)'},
+  {id:4,tab:'iit',sub:'NIT',emo:'🏗️',name:'NIT Trichy',city:'Tiruchirappalli',state:'TN',place:'₹14 LPA',fees:'₹1.5L/yr',cutoff:'1,514',exam:'JEE Main',rank:'NIRF #8',cat:'NIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#27500a,#3b6d11)', aliases: ['National Institute of Technology Tiruchirappalli']},
+  {id:5,tab:'iit',sub:'NIT',emo:'⚙️',name:'NIT Warangal',city:'Warangal',state:'TS',place:'₹13 LPA',fees:'₹1.4L/yr',cutoff:'2,413',exam:'JEE Main',rank:'NIRF #26',cat:'NIT',josaa:true,courses:['B.Tech','M.Tech Int.'],bg:'linear-gradient(135deg,#3c3489,#534ab7)', aliases: ['National Institute of Technology Warangal']},
+  {id:6,tab:'iit',sub:'NIT',emo:'🏫',name:'NIT Surathkal',city:'Mangalore',state:'KA',place:'₹12 LPA',fees:'₹1.4L/yr',cutoff:'1,984',exam:'JEE Main',rank:'NIRF #35',cat:'NIT',josaa:true,courses:['B.Tech','M.Tech Int.'],bg:'linear-gradient(135deg,#4b1528,#993556)', aliases: ['National Institute of Technology Surathkal']},
+  {id:7,tab:'iit',sub:'IIIT',emo:'💻',name:'IIIT Hyderabad',city:'Hyderabad',state:'TS',place:'₹30 LPA',fees:'₹3.6L/yr',cutoff:'839',exam:'JEE Main',rank:'NIRF #51',cat:'IIIT',josaa:false,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#0a2e2a,#29a090)', aliases: ['International Institute of Information Technology, Hyderabad']}, 
+  {id:8,tab:'iit',sub:'IIIT',emo:'🖥️',name:'IIIT Allahabad',city:'Prayagraj',state:'UP',place:'₹15 LPA',fees:'₹2.8L/yr',cutoff:'5,924',exam:'JEE Main',rank:'NIRF #68',cat:'IIIT',josaa:true,courses:['B.Tech (IT)'],bg:'linear-gradient(135deg,#412402,#854f0b)', aliases: ['Indian Institute of Information Technology, Allahabad']},
+  
+  // Central / GFTIs (Many participate in JoSAA)
+  {id:9,tab:'central',sub:'Central',emo:'🏛️',name:'Delhi Tech University',city:'New Delhi',state:'DL',place:'₹16 LPA',fees:'₹2.2L/yr',cutoff:'4,876',exam:'JAC Delhi',rank:'NIRF #36',cat:'GFTI',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#185fa5)', aliases: ['Delhi Technological University']},
+  {id:10,tab:'central',sub:'Central',emo:'🔭',name:'BIT Mesra',city:'Ranchi',state:'JH',place:'₹11 LPA',fees:'₹3.0L/yr',cutoff:'19,135',exam:'JEE Main',rank:'NIRF #58',cat:'GFTI',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#27500a,#3b6d11)', aliases: ['Birla Institute of Technology']},
+  {id:11,tab:'central',sub:'Central',emo:'🌐',name:'JNU',city:'New Delhi',state:'DL',place:'₹10 LPA',fees:'₹1.4L/yr',cutoff:'22,748',exam:'JEE Main',rank:'NIRF #15',cat:'GFTI',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#3c3489,#534ab7)', aliases: ['Jawaharlal Nehru University']},
+  {id:12,tab:'central',sub:'Central',emo:'🛰️',name:'IIST Trivandrum',city:'Trivandrum',state:'KL',place:'₹14 LPA',fees:'₹1.2L/yr',cutoff:'1,085',exam:'JEE Adv',rank:'NIRF #62',cat:'Central',josaa:false,courses:['B.Tech (Aero)'],bg:'linear-gradient(135deg,#0a2e2a,#156158)'},
+  {id:13,tab:'central',sub:'Central',emo:'⚗️',name:'Punjab Eng. College',city:'Chandigarh',state:'CH',place:'₹12 LPA',fees:'₹2.0L/yr',cutoff:'15,487',exam:'JEE Main',rank:'NIRF #101',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['Punjab Engineering College']},
+  {id:14,tab:'central',sub:'Central',emo:'🔢',name:'University of Hyderabad',city:'Hyderabad',state:'TS',place:'₹10 LPA',fees:'₹1.1L/yr',cutoff:'28,541',exam:'JEE Main',rank:'NIRF #71',cat:'GFTI',josaa:true,courses:['M.Tech Int.'],bg:'linear-gradient(135deg,#412402,#854f0b)'},
+  
+  // State Gov & State CET
+  {id:15,tab:'state',sub:'MH',emo:'🏫',name:'COEP Pune',city:'Pune',state:'MH',place:'₹11 LPA',fees:'₹0.9L/yr',cutoff:'99.8%ile',exam:'MHT-CET',rank:'NIRF #78',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#0f4a43,#4abfb0)'},
+  {id:16,tab:'state',sub:'MH',emo:'🏗️',name:'VJTI Mumbai',city:'Mumbai',state:'MH',place:'₹10 LPA',fees:'₹0.8L/yr',cutoff:'99.9%ile',exam:'MHT-CET',rank:'NIRF #91',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#639922)'},
+  {id:17,tab:'state',sub:'Other',emo:'⚙️',name:'CEG Anna University',city:'Chennai',state:'TN',place:'₹8 LPA',fees:'₹0.6L/yr',cutoff:'199.5',exam:'TNEA',rank:'NIRF #106',cat:'State',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#3c3489,#7f77dd)'},
+  {id:18,tab:'state',sub:'Other',emo:'🔬',name:'Jadavpur University',city:'Kolkata',state:'WB',place:'₹21 LPA',fees:'₹0.3L/yr',cutoff:'12',exam:'WBJEE',rank:'NIRF #10',cat:'State',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:19,tab:'state',sub:'Other',emo:'🏛️',name:'GEC Thrissur',city:'Thrissur',state:'KL',place:'₹8 LPA',fees:'₹0.35L/yr',cutoff:'1,400',exam:'KEAM',rank:'State #2',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:20,tab:'state',sub:'Other',emo:'🌿',name:'HBTI Kanpur',city:'Kanpur',state:'UP',place:'₹9 LPA',fees:'₹1.3L/yr',cutoff:'22,000',exam:'JEE Main',rank:'NIRF #125',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#173404,#639922)'},
+  {id:21,tab:'state',sub:'Other',emo:'🏗️',name:'SGSITS Indore',city:'Indore',state:'MP',place:'₹8 LPA',fees:'₹1.1L/yr',cutoff:'35,000',exam:'JEE Main',rank:'MP #1',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+  {id:22,tab:'state',sub:'Other',emo:'📡',name:'LD College of Eng.',city:'Ahmedabad',state:'GJ',place:'₹6 LPA',fees:'₹0.1L/yr',cutoff:'99.1%ile',exam:'GUJCET',rank:'GJ #2',cat:'State',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#26215c,#7f77dd)'},
+  
+  // Private
+  {id:23,tab:'private',sub:'Private',emo:'🏢',name:'BITS Pilani',city:'Pilani',state:'RJ',place:'₹22 LPA',fees:'₹6.5L/yr',cutoff:'331',exam:'BITSAT',rank:'NIRF #25',cat:'Private',josaa:false,courses:['B.E.','M.Sc Int.'],bg:'linear-gradient(135deg,#0a2e2a,#29a090)'},
+  {id:24,tab:'private',sub:'Private',emo:'🌟',name:'VIT Vellore',city:'Vellore',state:'TN',place:'₹9 LPA',fees:'₹2.5L/yr',cutoff:'Cat-1 1k',exam:'VITEEE',rank:'NIRF #11',cat:'Private',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:25,tab:'private',sub:'Private',emo:'🏫',name:'Thapar Institute',city:'Patiala',state:'PB',place:'₹11 LPA',fees:'₹4.5L/yr',cutoff:'97%ile',exam:'JEE Main',rank:'NIRF #20',cat:'Private',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:26,tab:'private',sub:'Private',emo:'🔭',name:'Manipal (MIT)',city:'Manipal',state:'KA',place:'₹12 LPA',fees:'₹4.8L/yr',cutoff:'1,100',exam:'MET',rank:'NIRF #53',cat:'Private',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#639922)'},
+  {id:27,tab:'private',sub:'Private',emo:'💡',name:'SRM IST',city:'Chennai',state:'TN',place:'₹7 LPA',fees:'₹3.5L/yr',cutoff:'2k Rank',exam:'SRMJEEE',rank:'NIRF #28',cat:'Private',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+  {id:28,tab:'private',sub:'Private',emo:'⚗️',name:'RV College of Eng.',city:'Bangalore',state:'KA',place:'₹14 LPA',fees:'₹2.5L/yr',cutoff:'240 Rank',exam:'COMEDK',rank:'NIRF #96',cat:'Private',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#26215c,#534ab7)'},
+  {id:29,tab:'private',sub:'Private',emo:'🖥️',name:'DA-IICT',city:'Gandhinagar',state:'GJ',place:'₹16 LPA',fees:'₹2.0L/yr',cutoff:'15,000',exam:'JEE Main',rank:'Private #12',cat:'Private',josaa:false,courses:['B.Tech (ICT)'],bg:'linear-gradient(135deg,#0f4a43,#29a090)'},
+  {id:30,tab:'private',sub:'Private',emo:'🌐',name:'LNMIIT Jaipur',city:'Jaipur',state:'RJ',place:'₹13 LPA',fees:'₹3.8L/yr',cutoff:'96%ile',exam:'JEE Main',rank:'Private #20',cat:'Private',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)'},
+
+  // Remaining IITs
+  {id:31,tab:'iit',sub:'IIT',emo:'🏛️',name:'IIT Kanpur',city:'Kanpur',state:'UP',place:'₹22 LPA',fees:'₹2.2L/yr',cutoff:'238',exam:'JEE Adv',rank:'NIRF #4',cat:'IIT',josaa:true,courses:['B.Tech','BS'],bg:'linear-gradient(135deg,#093a6b,#185fa5)'},
+  {id:32,tab:'iit',sub:'IIT',emo:'🏫',name:'IIT Kharagpur',city:'Kharagpur',state:'WB',place:'₹20 LPA',fees:'₹2.2L/yr',cutoff:'279',exam:'JEE Adv',rank:'NIRF #6',cat:'IIT',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)'},
+  {id:33,tab:'iit',sub:'IIT',emo:'🏔️',name:'IIT Roorkee',city:'Roorkee',state:'UK',place:'₹19 LPA',fees:'₹2.2L/yr',cutoff:'412',exam:'JEE Adv',rank:'NIRF #5',cat:'IIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#27500a,#3b6d11)'},
+  {id:34,tab:'iit',sub:'IIT',emo:'🌿',name:'IIT Guwahati',city:'Guwahati',state:'AS',place:'₹18 LPA',fees:'₹2.2L/yr',cutoff:'601',exam:'JEE Adv',rank:'NIRF #7',cat:'IIT',josaa:true,courses:['B.Tech','B.Des'],bg:'linear-gradient(135deg,#0a2e2a,#156158)'},
+  {id:35,tab:'iit',sub:'IIT',emo:'💻',name:'IIT Hyderabad',city:'Hyderabad',state:'TS',place:'₹20 LPA',fees:'₹2.2L/yr',cutoff:'604',exam:'JEE Adv',rank:'NIRF #8',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#534ab7)'},
+  {id:36,tab:'iit',sub:'IIT',emo:'🕉️',name:'IIT BHU',city:'Varanasi',state:'UP',place:'₹18 LPA',fees:'₹2.2L/yr',cutoff:'1,014',exam:'JEE Adv',rank:'NIRF #15',cat:'IIT',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['Indian Institute of Technology (BHU) Varanasi']},
+  {id:37,tab:'iit',sub:'IIT',emo:'⛏️',name:'IIT ISM Dhanbad',city:'Dhanbad',state:'JH',place:'₹16 LPA',fees:'₹2.2L/yr',cutoff:'3,009',exam:'JEE Adv',rank:'NIRF #17',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#854f0b)', aliases: ['Indian Institute of Technology (ISM) Dhanbad']},
+  {id:38,tab:'iit',sub:'IIT',emo:'⚙️',name:'IIT Indore',city:'Indore',state:'MP',place:'₹17 LPA',fees:'₹2.2L/yr',cutoff:'1,385',exam:'JEE Adv',rank:'NIRF #14',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:39,tab:'iit',sub:'IIT',emo:'🌾',name:'IIT Ropar',city:'Rupnagar',state:'PB',place:'₹15 LPA',fees:'₹2.2L/yr',cutoff:'2,373',exam:'JEE Adv',rank:'NIRF #22',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:40,tab:'iit',sub:'IIT',emo:'⛰️',name:'IIT Mandi',city:'Mandi',state:'HP',place:'₹14 LPA',fees:'₹2.2L/yr',cutoff:'2,909',exam:'JEE Adv',rank:'NIRF #33',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#26215c,#534ab7)'},
+  {id:41,tab:'iit',sub:'IIT',emo:'🏗️',name:'IIT Gandhinagar',city:'Gandhinagar',state:'GJ',place:'₹15 LPA',fees:'₹2.2L/yr',cutoff:'1,555',exam:'JEE Adv',rank:'NIRF #18',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0f4a43,#29a090)'},
+  {id:42,tab:'iit',sub:'IIT',emo:'🏜️',name:'IIT Jodhpur',city:'Jodhpur',state:'RJ',place:'₹14 LPA',fees:'₹2.2L/yr',cutoff:'2,430',exam:'JEE Adv',rank:'NIRF #30',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+  {id:43,tab:'iit',sub:'IIT',emo:'🌅',name:'IIT Patna',city:'Patna',state:'BR',place:'₹14 LPA',fees:'₹2.2L/yr',cutoff:'2,811',exam:'JEE Adv',rank:'NIRF #41',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)'},
+  {id:44,tab:'iit',sub:'IIT',emo:'🌊',name:'IIT Bhubaneswar',city:'Bhubaneswar',state:'OD',place:'₹16 LPA',fees:'₹2.2L/yr',cutoff:'3,101',exam:'JEE Adv',rank:'NIRF #47',cat:'IIT',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#093a6b,#185fa5)'},
+  {id:45,tab:'iit',sub:'IIT',emo:'🌴',name:'IIT Palakkad',city:'Palakkad',state:'KL',place:'₹12 LPA',fees:'₹2.2L/yr',cutoff:'5,162',exam:'JEE Adv',rank:'NIRF #69',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#639922)'},
+  {id:46,tab:'iit',sub:'IIT',emo:'🛕',name:'IIT Tirupati',city:'Tirupati',state:'AP',place:'₹12 LPA',fees:'₹2.2L/yr',cutoff:'3,770',exam:'JEE Adv',rank:'NIRF #59',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#7f77dd)'},
+  {id:47,tab:'iit',sub:'IIT',emo:'🏖️',name:'IIT Goa',city:'Ponda',state:'GA',place:'₹11 LPA',fees:'₹2.2L/yr',cutoff:'4,232',exam:'JEE Adv',rank:'NIRF #65',cat:'IIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)'},
+
+  // Remaining NITs
+  {id:48,tab:'iit',sub:'NIT',emo:'⚙️',name:'NIT Rourkela',city:'Rourkela',state:'OD',place:'₹13 LPA',fees:'₹1.5L/yr',cutoff:'3,786',exam:'JEE Main',rank:'NIRF #16',cat:'NIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#093a6b,#185fa5)', aliases: ['National Institute of Technology Rourkela']},
+  {id:49,tab:'iit',sub:'NIT',emo:'🏛️',name:'MNNIT Allahabad',city:'Prayagraj',state:'UP',place:'₹14 LPA',fees:'₹1.4L/yr',cutoff:'4,965',exam:'JEE Main',rank:'NIRF #49',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)', aliases: ['Motilal Nehru National Institute of Technology Allahabad']},
+  {id:50,tab:'iit',sub:'NIT',emo:'🌴',name:'NIT Calicut',city:'Kozhikode',state:'KL',place:'₹12 LPA',fees:'₹1.5L/yr',cutoff:'5,256',exam:'JEE Main',rank:'NIRF #23',cat:'NIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#27500a,#3b6d11)', aliases: ['National Institute of Technology Calicut']},
+  {id:51,tab:'iit',sub:'NIT',emo:'🏯',name:'MNIT Jaipur',city:'Jaipur',state:'RJ',place:'₹12 LPA',fees:'₹1.5L/yr',cutoff:'5,746',exam:'JEE Main',rank:'NIRF #37',cat:'NIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#3c3489,#534ab7)', aliases: ['Malaviya National Institute of Technology Jaipur']},
+  {id:52,tab:'iit',sub:'NIT',emo:'🏭',name:'NIT Kurukshetra',city:'Kurukshetra',state:'HR',place:'₹11 LPA',fees:'₹1.4L/yr',cutoff:'7,216',exam:'JEE Main',rank:'NIRF #58',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['National Institute of Technology Kurukshetra']},
+  {id:53,tab:'iit',sub:'NIT',emo:'🌲',name:'NIT Silchar',city:'Silchar',state:'AS',place:'₹10 LPA',fees:'₹1.4L/yr',cutoff:'11,100',exam:'JEE Main',rank:'NIRF #40',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0a2e2a,#156158)', aliases: ['National Institute of Technology Silchar']},
+  {id:54,tab:'iit',sub:'NIT',emo:'⚙️',name:'NIT Durgapur',city:'Durgapur',state:'WB',place:'₹11 LPA',fees:'₹1.5L/yr',cutoff:'9,678',exam:'JEE Main',rank:'NIRF #43',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#854f0b)', aliases: ['National Institute of Technology Durgapur']},
+  {id:55,tab:'iit',sub:'NIT',emo:'💎',name:'SVNIT Surat',city:'Surat',state:'GJ',place:'₹11 LPA',fees:'₹1.4L/yr',cutoff:'7,741',exam:'JEE Main',rank:'NIRF #65',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#378add)', aliases: ['Sardar Vallabhbhai National Institute of Technology Surat']},
+  {id:56,tab:'iit',sub:'NIT',emo:'🌾',name:'NIT Jalandhar',city:'Jalandhar',state:'PB',place:'₹10 LPA',fees:'₹1.5L/yr',cutoff:'12,345',exam:'JEE Main',rank:'NIRF #46',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)', aliases: ['Dr. B R Ambedkar National Institute of Technology Jalandhar']},
+  {id:57,tab:'iit',sub:'NIT',emo:'🏫',name:'MANIT Bhopal',city:'Bhopal',state:'MP',place:'₹11 LPA',fees:'₹1.4L/yr',cutoff:'8,812',exam:'JEE Main',rank:'NIRF #80',cat:'NIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#26215c,#534ab7)', aliases: ['Maulana Azad National Institute of Technology Bhopal']},
+  {id:58,tab:'iit',sub:'NIT',emo:'🏗️',name:'VNIT Nagpur',city:'Nagpur',state:'MH',place:'₹10 LPA',fees:'₹1.5L/yr',cutoff:'6,904',exam:'JEE Main',rank:'NIRF #82',cat:'NIT',josaa:true,courses:['B.Tech','B.Arch'],bg:'linear-gradient(135deg,#0f4a43,#29a090)', aliases: ['Visvesvaraya National Institute of Technology Nagpur']},
+  {id:59,tab:'iit',sub:'NIT',emo:'🏔️',name:'NIT Hamirpur',city:'Hamirpur',state:'HP',place:'₹9 LPA',fees:'₹1.4L/yr',cutoff:'13,123',exam:'JEE Main',rank:'NIRF #128',cat:'NIT',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#27500a,#639922)', aliases: ['National Institute of Technology Hamirpur']},
+  {id:60,tab:'iit',sub:'NIT',emo:'⛏️',name:'NIT Jamshedpur',city:'Jamshedpur',state:'JH',place:'₹10 LPA',fees:'₹1.5L/yr',cutoff:'9,543',exam:'JEE Main',rank:'NIRF #90',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)', aliases: ['National Institute of Technology Jamshedpur']},
+  {id:61,tab:'iit',sub:'NIT',emo:'🏛️',name:'NIT Raipur',city:'Raipur',state:'CG',place:'₹9 LPA',fees:'₹1.4L/yr',cutoff:'14,213',exam:'JEE Main',rank:'NIRF #70',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)', aliases: ['National Institute of Technology Raipur']},
+  {id:62,tab:'iit',sub:'NIT',emo:'🌅',name:'NIT Patna',city:'Patna',state:'BR',place:'₹9 LPA',fees:'₹1.5L/yr',cutoff:'15,456',exam:'JEE Main',rank:'NIRF #56',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#185fa5)', aliases: ['National Institute of Technology Patna']},
+  {id:63,tab:'iit',sub:'NIT',emo:'🏖️',name:'NIT Goa',city:'Ponda',state:'GA',place:'₹8 LPA',fees:'₹1.4L/yr',cutoff:'16,211',exam:'JEE Main',rank:'NIRF #90',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#7f77dd)', aliases: ['National Institute of Technology Goa']},
+  {id:64,tab:'iit',sub:'NIT',emo:'🏙️',name:'NIT Delhi',city:'New Delhi',state:'DL',place:'₹11 LPA',fees:'₹1.5L/yr',cutoff:'9,213',exam:'JEE Main',rank:'NIRF #51',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['National Institute of Technology Delhi']},
+  
+  // Remaining IIITs
+  {id:65,tab:'iit',sub:'IIIT',emo:'🏛️',name:'ABV-IIITM Gwalior',city:'Gwalior',state:'MP',place:'₹18 LPA',fees:'₹2.5L/yr',cutoff:'7,566',exam:'JEE Main',rank:'NIRF #88',cat:'IIIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:66,tab:'iit',sub:'IIIT',emo:'🏢',name:'IIITDM Kancheepuram',city:'Chennai',state:'TN',place:'₹11 LPA',fees:'₹2.2L/yr',cutoff:'16,512',exam:'JEE Main',rank:'NIRF #97',cat:'IIIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#0a2e2a,#156158)'},
+  {id:67,tab:'iit',sub:'IIIT',emo:'⚙️',name:'PDPM IIITDM Jabalpur',city:'Jabalpur',state:'MP',place:'₹12 LPA',fees:'₹2.3L/yr',cutoff:'14,952',exam:'JEE Main',rank:'NIRF #97',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#854f0b)'},
+  {id:68,tab:'iit',sub:'IIIT',emo:'💻',name:'IIIT Pune',city:'Pune',state:'MH',place:'₹14 LPA',fees:'₹2.8L/yr',cutoff:'17,123',exam:'JEE Main',rank:'IIIT #6',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:69,tab:'iit',sub:'IIIT',emo:'📱',name:'IIIT Lucknow',city:'Lucknow',state:'UP',place:'₹26 LPA',fees:'₹2.6L/yr',cutoff:'10,234',exam:'JEE Main',rank:'IIIT #4',cat:'IIIT',josaa:true,courses:['B.Tech (IT)'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)'},
+  {id:70,tab:'iit',sub:'IIIT',emo:'🌿',name:'IIIT Guwahati',city:'Guwahati',state:'AS',place:'₹11 LPA',fees:'₹2.4L/yr',cutoff:'21,345',exam:'JEE Main',rank:'IIIT #8',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#3b6d11)'},
+  {id:71,tab:'iit',sub:'IIIT',emo:'🏭',name:'IIIT Vadodara',city:'Gandhinagar',state:'GJ',place:'₹13 LPA',fees:'₹2.5L/yr',cutoff:'22,012',exam:'JEE Main',rank:'IIIT #9',cat:'IIIT',josaa:true,courses:['B.Tech (IT)'],bg:'linear-gradient(135deg,#3c3489,#534ab7)'},
+  {id:72,tab:'iit',sub:'IIIT',emo:'🏰',name:'IIIT Kota',city:'Jaipur',state:'RJ',place:'₹11 LPA',fees:'₹2.2L/yr',cutoff:'23,123',exam:'JEE Main',rank:'IIIT #10',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)'},
+
+  // Remaining GFTIs
+  {id:73,tab:'central',sub:'Central',emo:'🔬',name:'IIEST Shibpur',city:'Howrah',state:'WB',place:'₹10 LPA',fees:'₹1.4L/yr',cutoff:'14,352',exam:'JEE Main',rank:'NIRF #35',cat:'GFTI',josaa:true,courses:['B.Tech','Dual'],bg:'linear-gradient(135deg,#0f4a43,#29a090)', aliases: [' IIEST Shibpur']},
+  {id:74,tab:'central',sub:'Central',emo:'🌲',name:'Tezpur University',city:'Tezpur',state:'AS',place:'₹5 LPA',fees:'₹0.8L/yr',cutoff:'55,123',exam:'JEE Main',rank:'NIRF #90',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:75,tab:'central',sub:'Central',emo:'🌿',name:'Assam University',city:'Silchar',state:'AS',place:'₹5 LPA',fees:'₹0.7L/yr',cutoff:'62,345',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#26215c,#534ab7)'},
+  {id:76,tab:'central',sub:'Central',emo:'🏔️',name:'SMVD University',city:'Katra',state:'JK',place:'₹4.5 LPA',fees:'₹1.5L/yr',cutoff:'75,234',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)', aliases: ['Shri Mata Vaishno Devi University']},
+
+  // 2025-26 NEW ADDITIONS (JoSAA)
+  {id:77,tab:'iit',sub:'NIT',emo:'🏞️',name:'NIT Agartala',city:'Agartala',state:'TR',place:'₹9 LPA',fees:'₹1.4L/yr',cutoff:'19,250',exam:'JEE Main',rank:'NIRF #91',cat:'NIT',josaa:true,courses:['B.Tech','Dual Degree'],bg:'linear-gradient(135deg,#0a2e2a,#156158)', aliases: ['National Institute of Technology Agartala']},
+  {id:78,tab:'iit',sub:'NIT',emo:'🏔️',name:'NIT Srinagar',city:'Srinagar',state:'JK',place:'₹8.5 LPA',fees:'₹1.4L/yr',cutoff:'22,500',exam:'JEE Main',rank:'NIRF #82',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#185fa5)', aliases: ['National Institute of Technology Srinagar']},
+  {id:79,tab:'iit',sub:'NIT',emo:'🌊',name:'NIT Andhra Pradesh',city:'Tadepalligudem',state:'AP',place:'₹8 LPA',fees:'₹1.4L/yr',cutoff:'17,800',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#534ab7)', aliases: ['National Institute of Technology Andhra Pradesh']},
+  {id:80,tab:'iit',sub:'NIT',emo:'⛰️',name:'NIT Uttarakhand',city:'Srinagar',state:'UK',place:'₹7.5 LPA',fees:'₹1.4L/yr',cutoff:'21,100',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#3b6d11)', aliases: ['National Institute of Technology Uttarakhand']},
+  {id:81,tab:'iit',sub:'NIT',emo:'☁️',name:'NIT Meghalaya',city:'Shillong',state:'ML',place:'₹8 LPA',fees:'₹1.4L/yr',cutoff:'23,400',exam:'JEE Main',rank:'NIRF #72',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#854f0b)', aliases: ['National Institute of Technology Meghalaya']},
+  {id:82,tab:'iit',sub:'NIT',emo:'🌲',name:'NIT Sikkim',city:'Ravangla',state:'SK',place:'₹7 LPA',fees:'₹1.4L/yr',cutoff:'28,500',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)', aliases: ['National Institute of Technology Sikkim']},
+  {id:83,tab:'iit',sub:'NIT',emo:'🌄',name:'NIT Arunachal Pradesh',city:'Yupia',state:'AR',place:'₹6.5 LPA',fees:'₹1.4L/yr',cutoff:'32,100',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)', aliases: ['National Institute of Technology Arunachal Pradesh']},
+  {id:84,tab:'iit',sub:'NIT',emo:'🌺',name:'NIT Manipur',city:'Imphal',state:'MN',place:'₹7 LPA',fees:'₹1.4L/yr',cutoff:'30,500',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0f4a43,#29a090)', aliases: ['National Institute of Technology Manipur']},
+  {id:85,tab:'iit',sub:'NIT',emo:'🎋',name:'NIT Nagaland',city:'Dimapur',state:'NL',place:'₹6 LPA',fees:'₹1.4L/yr',cutoff:'35,200',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['National Institute of Technology Nagaland']},
+  {id:86,tab:'iit',sub:'NIT',emo:'🏞️',name:'NIT Mizoram',city:'Aizawl',state:'MZ',place:'₹6.5 LPA',fees:'₹1.4L/yr',cutoff:'34,800',exam:'JEE Main',rank:'NIT',cat:'NIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#7f77dd)', aliases: ['National Institute of Technology Mizoram']},
+
+  // IIITs
+  {id:87,tab:'iit',sub:'IIIT',emo:'🏛️',name:'IIIT Nagpur',city:'Nagpur',state:'MH',place:'₹12 LPA',fees:'₹2.2L/yr',cutoff:'24,100',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:88,tab:'iit',sub:'IIIT',emo:'🏢',name:'IIIT Surat',city:'Surat',state:'GJ',place:'₹10 LPA',fees:'₹2.0L/yr',cutoff:'25,600',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#639922)'},
+  {id:89,tab:'iit',sub:'IIIT',emo:'⚙️',name:'IIIT Bhopal',city:'Bhopal',state:'MP',place:'₹11 LPA',fees:'₹2.1L/yr',cutoff:'26,200',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+  {id:90,tab:'iit',sub:'IIIT',emo:'💻',name:'IIIT Dharwad',city:'Dharwad',state:'KA',place:'₹9 LPA',fees:'₹2.5L/yr',cutoff:'32,500',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:91,tab:'iit',sub:'IIIT',emo:'📱',name:'IIIT Kurnool',city:'Kurnool',state:'AP',place:'₹9.5 LPA',fees:'₹2.0L/yr',cutoff:'31,200',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0f4a43,#4abfb0)'},
+  {id:92,tab:'iit',sub:'IIIT',emo:'🌴',name:'IIIT Kottayam',city:'Kottayam',state:'KL',place:'₹10 LPA',fees:'₹2.4L/yr',cutoff:'30,800',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#173404,#639922)'},
+  {id:93,tab:'iit',sub:'IIIT',emo:'🏭',name:'IIIT Ranchi',city:'Ranchi',state:'JH',place:'8.5 LPA',fees:'₹2.2L/yr',cutoff:'33,400',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#26215c,#534ab7)'},
+  {id:94,tab:'iit',sub:'IIIT',emo:'⛰️',name:'IIIT Una',city:'Una',state:'HP',place:'₹9 LPA',fees:'₹2.1L/yr',cutoff:'29,100',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)'},
+  {id:95,tab:'iit',sub:'IIIT',emo:'🏰',name:'IIIT Bhagalpur',city:'Bhagalpur',state:'BR',place:'₹8 LPA',fees:'₹2.0L/yr',cutoff:'36,200',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#5c1a02,#993c1d)'},
+  {id:96,tab:'iit',sub:'IIIT',emo:'🔬',name:'IIIT Kalyani',city:'Kalyani',state:'WB',place:'₹8 LPA',fees:'₹2.0L/yr',cutoff:'35,500',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0a2e2a,#29a090)'},
+  {id:97,tab:'iit',sub:'IIIT',emo:'🌐',name:'IIIT Sonepat',city:'Sonepat',state:'HR',place:'₹9 LPA',fees:'₹2.1L/yr',cutoff:'28,400',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#093a6b,#185fa5)'},
+  {id:98,tab:'iit',sub:'IIIT',emo:'🛕',name:'IIIT Trichy',city:'Tiruchirappalli',state:'TN',place:'₹8.5 LPA',fees:'₹2.0L/yr',cutoff:'31,900',exam:'JEE Main',rank:'IIIT',cat:'IIIT',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+
+  // GFTIs
+  {id:99,tab:'central',sub:'Central',emo:'⚙️',name:'Sant Longowal (SLIET)',city:'Sangrur',state:'PB',place:'₹5.5 LPA',fees:'₹0.7L/yr',cutoff:'68,200',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#3b6d11)', aliases: ['Sant Longowal Institute of Engineering and Technology']},
+  {id:100,tab:'central',sub:'Central',emo:'🕉️',name:'Gurukula Kangri',city:'Haridwar',state:'UK',place:'₹4 LPA',fees:'₹1.1L/yr',cutoff:'85,000',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:101,tab:'central',sub:'Central',emo:'📚',name:'JK Institute (AU)',city:'Prayagraj',state:'UP',place:'₹5 LPA',fees:'₹0.5L/yr',cutoff:'58,500',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#3c3489,#534ab7)', aliases: ['J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad']},
+  {id:102,tab:'central',sub:'Central',emo:'🏭',name:'NIFFT Ranchi',city:'Ranchi',state:'JH',place:'₹6 LPA',fees:'₹0.8L/yr',cutoff:'72,400',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech (Forge)'],bg:'linear-gradient(135deg,#0a2e2a,#156158)', aliases: ['National Institute of Advanced Manufacturing Technology, Ranchi']},
+  {id:103,tab:'central',sub:'Central',emo:'🏔️',name:'HNB Garhwal University',city:'Srinagar',state:'UK',place:'₹4.5 LPA',fees:'₹0.6L/yr',cutoff:'82,100',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4a1b0c,#d85a30)', aliases: ['Hemvati Nandan Bahuguna Garhwal University']},
+  {id:104,tab:'central',sub:'Central',emo:'🔌',name:'NIELIT Gorakhpur',city:'Gorakhpur',state:'UP',place:'₹5 LPA',fees:'₹0.8L/yr',cutoff:'89,000',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#0a2e2a,#29a090)', aliases: ['National Institute of Electronics and Information Technology, Gorakhpur (UP)']},
+  {id:105,tab:'central',sub:'Central',emo:'✈️',name:'RGNAU Amethi',city:'Amethi',state:'UP',place:'₹5 LPA',fees:'₹1.0L/yr',cutoff:'92,000',exam:'JEE Main',rank:'Central',cat:'GFTI',josaa:true,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)', aliases: ['Rajiv Gandhi National Aviation University, Fursatganj, Amethi (UP)']},
+
+  // TOP MAHARASHTRA COLLEGES (MHT-CET)
+  {id:106,tab:'state',sub:'MH',emo:'💻',name:'PICT Pune',city:'Pune',state:'MH',place:'₹12 LPA',fees:'₹1.0L/yr',cutoff:'99.4%ile',exam:'MHT-CET',rank:'MH #3',cat:'State',josaa:false,courses:['B.E.'],bg:'linear-gradient(135deg,#093a6b,#378add)'},
+  {id:107,tab:'state',sub:'MH',emo:'🏢',name:'SPIT Mumbai',city:'Mumbai',state:'MH',place:'₹15 LPA',fees:'₹1.7L/yr',cutoff:'99.6%ile',exam:'MHT-CET',rank:'MH #4',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#4b1528,#d4537e)'},
+  {id:108,tab:'state',sub:'MH',emo:'⚙️',name:'DJ Sanghvi (DJSCE)',city:'Mumbai',state:'MH',place:'₹10 LPA',fees:'₹2.0L/yr',cutoff:'98.5%ile',exam:'MHT-CET',rank:'MH #5',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#412402,#ef9f27)'},
+  {id:109,tab:'state',sub:'MH',emo:'🏫',name:'VIT Pune',city:'Pune',state:'MH',place:'₹9 LPA',fees:'₹1.9L/yr',cutoff:'98.2%ile',exam:'MHT-CET',rank:'MH #6',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#27500a,#639922)'},
+  {id:110,tab:'state',sub:'MH',emo:'🏛️',name:'WCE Sangli',city:'Sangli',state:'MH',place:'₹9.5 LPA',fees:'₹0.8L/yr',cutoff:'98.0%ile',exam:'MHT-CET',rank:'MH Gov',cat:'State',josaa:false,courses:['B.Tech'],bg:'linear-gradient(135deg,#0a2e2a,#29a090)'}
+];
+
+let myList = new Set(JSON.parse(localStorage.getItem('cfy_myList')) || []);
+let mySavedBranches = JSON.parse(localStorage.getItem('cfy_savedBranches')) || {};
+let userNotes = JSON.parse(localStorage.getItem('cfy_notes')) || {};
+
+let activeTab = 'iit';
+let searchQ = '';
+let iitFilter = 'all';
+let stateFilter = 'all';
+let simulatedResults = { iit: [], central: [], state: [], private: [] };
+
+// --- WELCOME MODAL LOGIC ---
+document.addEventListener('DOMContentLoaded', () => {
+  if (!localStorage.getItem('cfy_welcome_seen')) {
+    document.getElementById('welcome-modal-overlay').style.display = 'flex';
+  }
+});
+
+function closeWelcomeModal() {
+  document.getElementById('welcome-modal-overlay').style.display = 'none';
+  localStorage.setItem('cfy_welcome_seen', 'true');
+}
+
+// --- DYNAMIC EXAM ROWS ---
+const availableExams = [
+  {id: 'jee main', label: 'JEE Main Rank (CRL)'},
+  {id: 'jee adv', label: 'JEE Advanced Rank (CRL)'},
+  {id: 'mht-cet', label: 'MHT-CET Percentile'},
+  {id: 'bitsat', label: 'BITSAT Score'},
+  {id: 'viteee', label: 'VITEEE Rank'},
+  {id: 'comedk', label: 'COMEDK Rank'},
+  {id: 'wbjee', label: 'WBJEE Rank'}
+];
+
+function updateExamLabels() {
+  const cat = document.getElementById('opt-cat').value;
+  
+  let catText = cat === 'Open' ? 'CRL' : `${cat} Category Rank`;
+  if (cat === 'GEN-EWS') catText = 'GEN-EWS Rank';
+  if (cat === 'OBC') catText = 'OBC-NCL Rank';
+
+  const jmLabel = `JEE Main Rank (${catText})`;
+  const jaLabel = `JEE Advanced Rank (${catText})`;
+
+  const jmExam = availableExams.find(e => e.id === 'jee main');
+  if (jmExam) jmExam.label = jmLabel;
+  
+  const jaExam = availableExams.find(e => e.id === 'jee adv');
+  if (jaExam) jaExam.label = jaLabel;
+
+  document.querySelectorAll('.opt-exam-select option[value="jee main"]').forEach(opt => {
+    opt.textContent = jmLabel;
+  });
+  document.querySelectorAll('.opt-exam-select option[value="jee adv"]').forEach(opt => {
+    opt.textContent = jaLabel;
+  });
+}
+
+function refreshExamDropdowns() {
+  const selects = Array.from(document.querySelectorAll('.opt-exam-select'));
+  const selectedValues = selects.map(s => s.value);
+  
+  selects.forEach(select => {
+    const currentVal = select.value;
+    Array.from(select.options).forEach(opt => {
+      if (selectedValues.includes(opt.value) && opt.value !== currentVal) {
+        opt.disabled = true;
+        opt.style.display = 'none'; 
+      } else {
+        opt.disabled = false;
+        opt.style.display = '';
+      }
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateExamLabels();
+  addExamRow('jee main'); 
+});
+
+let examRowCount = 0;
+
+function addExamRow(defaultExamId = '') {
+  const currentlySelected = Array.from(document.querySelectorAll('.opt-exam-select')).map(s => s.value);
+  
+  if (currentlySelected.length >= availableExams.length) {
+     alert("You have added all available exams.");
+     return;
+  }
+  
+  let examToSelect = defaultExamId;
+  if (!examToSelect) {
+     const available = availableExams.find(ex => !currentlySelected.includes(ex.id));
+     if (available) examToSelect = available.id;
+  }
+
+  examRowCount++;
+  const div = document.createElement('div');
+  div.className = 'pred-grid exam-row';
+  div.id = `exam-row-${examRowCount}`;
+  
+  let optionsHtml = availableExams.map(ex => 
+    `<option value="${ex.id}" ${ex.id === examToSelect ? 'selected' : ''}>${ex.label}</option>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="fg">
+      <label>Select Exam</label>
+      <select class="opt-exam-select" onchange="checkMissingExam(this, '${examToSelect}'); refreshExamDropdowns();">
+        ${optionsHtml}
+      </select>
+    </div>
+    <div class="fg">
+      <label>Rank / Score</label>
+      <input type="number" step="any" class="opt-rank-input" placeholder="e.g. 15000">
+    </div>
+    ${examRowCount > 1 ? `<button type="button" class="btn-ghost" style="color:var(--text-light); border-color:var(--border-hover); margin-bottom: 2px;" onclick="this.parentElement.remove(); refreshExamDropdowns();">✕ Remove</button>` : '<div></div>'}
+  `;
+  document.getElementById('exam-rows-container').appendChild(div);
+  
+  updateExamLabels();
+  refreshExamDropdowns();
+}
+
+let lastTriggeredSelect = null;
+let lastTriggeredDefault = null;
+
+function checkMissingExam(selectEl, defaultBackup) {
+  const val = selectEl.value;
+  if (['bitsat', 'viteee', 'comedk', 'wbjee'].includes(val)) {
+    lastTriggeredSelect = selectEl;
+    lastTriggeredDefault = defaultBackup || 'jee main';
+    document.getElementById('missing-exam-modal').style.display = 'flex';
+    document.getElementById('missing-exam-name').textContent = selectEl.options[selectEl.selectedIndex].text;
+  }
+}
+
+function closeMissingExamModal() {
+  document.getElementById('missing-exam-modal').style.display = 'none';
+  if (lastTriggeredSelect) {
+    lastTriggeredSelect.value = lastTriggeredDefault;
+    refreshExamDropdowns();
+  }
+}
+
+// --- FEEDBACK & COMMUNICATION LOGIC ---
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+function requestExamAddition() {
+  const examName = document.getElementById('missing-exam-name').textContent;
+  closeMissingExamModal();
+  
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'exam-request',
+      'exam-name': examName
+    }).toString()
+  }).then(() => showToast("Request recorded! We'll prioritize adding it."))
+    .catch((error) => console.error("Error submitting form:", error));
+}
+
+function openFeedbackModal() {
+  document.getElementById('feedback-text').value = '';
+  document.getElementById('feedback-modal').style.display = 'flex';
+}
+
+function closeFeedbackModal() {
+  document.getElementById('feedback-modal').style.display = 'none';
+}
+
+function submitFeedback() {
+  const text = document.getElementById('feedback-text').value.trim();
+  if (!text) {
+    alert("Please type some feedback before sending!");
+    return;
+  }
+  closeFeedbackModal();
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'feedback',
+      'message': text
+    }).toString()
+  }).then(() => showToast("Feedback sent successfully!"))
+    .catch((error) => console.error("Error submitting feedback:", error));
+}
+
+
+// --- NOTES FUNCTIONALITY ---
+function toggleNoteArea(id, e) {
+  if (e) e.preventDefault();
+  const area = document.getElementById('note-area-' + id);
+  if (area.style.display === 'none' || !area.style.display) {
+    area.style.display = 'block';
+    document.getElementById('note-input-' + id).focus();
+  } else {
+    area.style.display = 'none';
+  }
+}
+
+function saveNote(id) {
+  const el = document.getElementById('note-input-' + id);
+  const val = el.innerHTML;
+  if (el.innerText.trim() === '') {
+    delete userNotes[id];
+  } else {
+    userNotes[id] = val;
+  }
+  localStorage.setItem('cfy_notes', JSON.stringify(userNotes));
+  
+  const btn = document.querySelector(`.card[data-id="${id}"] .note-btn`);
+  if (btn) btn.textContent = userNotes[id] ? '📝 Edit note' : '📝 Add note';
+}
+
+function toggleBranchSave(colId, branchName, e) {
+  e.stopPropagation();
+  e.preventDefault();
+  
+  if (!mySavedBranches[colId]) mySavedBranches[colId] = [];
+  const idx = mySavedBranches[colId].indexOf(branchName);
+  
+  if (idx > -1) {
+    mySavedBranches[colId].splice(idx, 1);
+    if (mySavedBranches[colId].length === 0) {
+      delete mySavedBranches[colId];
+    }
+  } else {
+    mySavedBranches[colId].push(branchName);
+    myList.add(colId); // Ensure college is saved
+  }
+  
+  localStorage.setItem('cfy_myList', JSON.stringify([...myList]));
+  localStorage.setItem('cfy_savedBranches', JSON.stringify(mySavedBranches));
+  
+  // Update header count instantly
+  document.getElementById('myCount').textContent = myList.size;
+  const badge = document.getElementById('myBadge');
+  if (badge) badge.textContent = myList.size + ' saved';
+
+  // Update ALL instances of this college card in the DOM real-time
+  const cards = document.querySelectorAll(`.card[data-id="${colId}"]`);
+  cards.forEach(card => {
+    const colPlus = card.querySelector('.plus-btn');
+    if (colPlus) {
+      if (mySavedBranches[colId] && mySavedBranches[colId].length > 0) {
+        colPlus.classList.add('added');
+        colPlus.innerHTML = '✓';
+        colPlus.title = 'Remove from My List';
+      } else if (!myList.has(colId)) {
+        colPlus.classList.remove('added');
+        colPlus.innerHTML = '+';
+        colPlus.title = 'Add to My List';
+      }
+    }
+
+    const bItems = card.querySelectorAll('.branch-item');
+    const savedList = mySavedBranches[colId] || [];
+    const hasSaved = savedList.length > 0;
+
+    bItems.forEach(item => {
+      const bName = item.querySelector('.b-name').textContent;
+      const btn = item.querySelector('.b-add-btn');
+      if (savedList.includes(bName)) {
+        item.classList.add('saved');
+        item.classList.remove('translucent');
+        btn.innerHTML = '✓';
+        btn.title = 'Unsave Branch';
+      } else {
+        item.classList.remove('saved');
+        btn.innerHTML = '+';
+        btn.title = 'Save Branch';
+        if (hasSaved) item.classList.add('translucent');
+        else item.classList.remove('translucent');
+      }
+    });
+  });
+
+  if (activeTab === 'my' && mySavedBranches[colId] === undefined) {
+      cards.forEach(c => c.remove());
+      if (myList.size === 0) renderMyList(); 
+  }
+}
+
+function toggleList(id, e) {
+  e.stopPropagation();
+  if (myList.has(id)) {
+    myList.delete(id);
+    delete mySavedBranches[id];
+  } else {
+    myList.add(id);
+  }
+  localStorage.setItem('cfy_myList', JSON.stringify([...myList]));
+  localStorage.setItem('cfy_savedBranches', JSON.stringify(mySavedBranches));
+  
+  if (activeTab !== 'options') {
+    let currentFilter = 'all';
+    if (activeTab === 'iit') currentFilter = iitFilter;
+    if (activeTab === 'state') currentFilter = stateFilter;
+    renderGrid(activeTab, currentFilter, searchQ);
+  } else {
+    renderSortedResults();
+  }
+  
+  renderMyList();
+}
+
+function toggleCardBranches(id) {
+  const cards = document.querySelectorAll(`.card[data-id="${id}"]`);
+  cards.forEach(card => {
+    const details = card.querySelector('.branch-details');
+    if (details) {
+      details.open = !details.open;
+      if (details.open) details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      alert("Detailed branch cutoffs are not mapped for this standard college card yet.");
+    }
+  });
+}
+
+function buildCard(c, forceTab = null, customBranches = [], isOptionsTab = false, showHSPill = false, optData = {}) {
+  const tab = forceTab || c.tab;
+  const inList = myList.has(c.id);
+  const josaaBadge = c.josaa ? `<span class="pill pill-josaa">✓ JoSAA</span>` : '';
+  const hsBadge = showHSPill ? `<span class="pill" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">✓ HOMESTATE</span>` : '';
+  const noteBtnText = userNotes[c.id] ? '📝 Edit note' : '📝 Add note';
+  
+  // Dynamic CSE values passed directly from the database query
+  const cseDisplay = optData.cseDisplay || c.cutoff;
+  const cseLabelText = optData.cseCat ? `CSE (${optData.cseCat})` : 'CSE Cutoff';
+
+  let branchesHtml = '';
+  if (customBranches && customBranches.length > 0) {
+    const savedBranches = mySavedBranches[c.id] || [];
+    const hasSavedBranches = savedBranches.length > 0;
+    
+    branchesHtml = `
+    <details class="branch-details">
+      <summary>View ${customBranches.length} Eligible Branches</summary>
+      <div class="branch-list">
+        ${customBranches.map((b) => {
+          const isSaved = savedBranches.includes(b.name);
+          const tClass = (hasSavedBranches && !isSaved) ? ' translucent' : '';
+          const sClass = isSaved ? ' saved' : '';
+          
+          return `
+          <div class="branch-item${tClass}${sClass}">
+            <span class="b-name">${b.name}</span>
+            <span class="b-rank">${b.val}</span>
+            <button type="button" class="b-add-btn" onclick="toggleBranchSave(${c.id}, \`${b.name.replace(/'/g, "\\'")}\`, event)" title="${isSaved ? 'Unsave Branch' : 'Save Branch'}">${isSaved ? '✓' : '+'}</button>
+          </div>
+        `}).join('')}
+      </div>
+    </details>`;
+  }
+  
+  return `<div class="card" data-tab="${tab}" data-id="${c.id}">
+    <div class="card-img" style="background:${c.bg}">
+      <span>${c.emo}</span>
+      <span class="rank-badge">${c.rank}</span>
+      <button class="plus-btn${inList?' added':''}" onclick="toggleList(${c.id},event)" title="${inList?'Remove from My List':'Add to My List'}">${inList?'✓':'+'}</button>
+    </div>
+    <div class="card-body">
+      <div class="card-header">
+        <div>
+          <div class="card-name">${c.name}</div>
+          <div class="card-loc">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5C5.515 1.5 3.5 3.515 3.5 6c0 3.75 4.5 8.5 4.5 8.5S12.5 9.75 12.5 6c0-2.485-2.015-4.5-4.5-4.5z"/><circle cx="8" cy="6" r="1.5"/></svg>
+            ${c.city}, ${c.state}
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-stats">
+        <div class="cstat highlight">
+          <div class="cstat-lbl" title="Closing Rank for CSE/IT">${cseLabelText}</div>
+          <div class="cstat-val">${cseDisplay}</div>
+          <span class="cstat-sub">${c.exam}</span>
+        </div>
+        <div class="cstat">
+          <div class="cstat-lbl">Avg Package</div>
+          <div class="cstat-val">${c.place}</div>
+          <span class="cstat-sub">LPA</span>
+        </div>
+        <div class="cstat">
+          <div class="cstat-lbl">Tuition Fees</div>
+          <div class="cstat-val">${c.fees}</div>
+          <span class="cstat-sub">Approx.</span>
+        </div>
+      </div>
+      
+      <div class="pills">
+        <span class="pill pill-cat">${c.cat}</span>
+        ${josaaBadge}
+        ${hsBadge}
+        ${c.courses.map(cr=>`<span class="pill pill-course">${cr}</span>`).join('')}
+      </div>
+
+      ${branchesHtml}
+
+      <div class="card-note-area" id="note-area-${c.id}" style="display: ${userNotes[c.id] ? 'block' : 'none'}">
+        <div class="card-note-wrapper">
+          <div class="editor-toolbar">
+            <button type="button" onmousedown="event.preventDefault(); document.execCommand('bold', false, null);" title="Bold"><b>bold</b></button>
+            <button type="button" onmousedown="event.preventDefault(); document.execCommand('italic', false, null);" title="Italic"><i>italic</i></button>
+            <button type="button" onmousedown="event.preventDefault(); document.execCommand('underline', false, null);" title="Underline"><u>underlined</u></button>
+          </div>
+          <div id="note-input-${c.id}" class="card-note-input" contenteditable="true" data-placeholder="Type your notes here... (auto-saves. Private & only visible to you!)" onblur="saveNote(${c.id})">${userNotes[c.id] || ''}</div>
+        </div>
+      </div>
+
+    </div>
+    ${isOptionsTab ? '' : `
+      <div class="card-footer">
+        <button class="note-btn" onclick="toggleNoteArea(${c.id}, event)">${noteBtnText}</button>
+        <a class="view-link" onclick="toggleCardBranches(${c.id}); return false;">Past Cutoff Ranks ↓</a>
+      </div>
+    `}
+  </div>`;
+}
+
+function renderGrid(tab, filter, q) {
+  const el = document.getElementById('grid-'+tab);
+  if (!el) return;
+  let list = colleges.filter(c => c.tab === tab);
+  if (filter && filter !== 'all') list = list.filter(c => c.sub === filter);
+  if (q) {
+    const lq = q.toLowerCase();
+    list = list.filter(c => c.name.toLowerCase().includes(lq));
+  }
+  el.innerHTML = list.map(c => buildCard(c, null, c.customBranches)).join('');
+}
+
+function renderMyList() {
+  const el = document.getElementById('grid-my');
+  const empty = document.getElementById('empty-my');
+  const controls = document.getElementById('my-list-controls');
+  
+  let list = colleges.filter(c => myList.has(c.id));
+
+  const catFilter = document.getElementById('my-cat-filter')?.value || 'All';
+  const branchFilter = document.getElementById('my-branch-filter')?.value || 'All';
+
+  if (catFilter !== 'All') {
+    list = list.filter(c => c.cat === catFilter);
+  }
+
+  if (branchFilter !== 'All') {
+    list = list.filter(c => {
+      let savedB = mySavedBranches[c.id] || [];
+      const allText = (c.courses.join(' ') + ' ' + (c.customBranches ? c.customBranches.map(b => b.name).join(' ') : '') + ' ' + savedB.join(' ')).toLowerCase();
+      if (branchFilter === 'CSE') return allText.includes('cse') || allText.includes('it') || allText.includes('comp') || allText.includes('ai') || allText.includes('data');
+      if (branchFilter === 'ECE') return allText.includes('ece') || allText.includes('entc') || allText.includes('extc') || allText.includes('electronic') || allText.includes('vlsi');
+      if (branchFilter === 'Electrical') return allText.includes('electrical') || allText.includes('eee') || allText.includes('instru');
+      if (branchFilter === 'Mech') return allText.includes('mech') || allText.includes('aero') || allText.includes('auto') || allText.includes('robot');
+      if (branchFilter === 'Civil') return allText.includes('civil') || allText.includes('chem');
+      if (branchFilter === 'Other') return allText.includes('metal') || allText.includes('mine') || allText.includes('bio') || allText.includes('textile') || allText.includes('prod');
+      return true;
+    });
+  }
+
+  if (!list.length && myList.size === 0) { 
+    el.innerHTML=''; 
+    empty.style.display='block'; 
+    controls.style.display='none';
+  } else if (!list.length && myList.size > 0) {
+    el.innerHTML='<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-muted);">No saved colleges match these filters.</div>'; 
+    empty.style.display='none';
+    controls.style.display='flex';
+  } else { 
+    empty.style.display='none'; 
+    controls.style.display='flex';
+    
+    el.innerHTML = list.map(c => {
+      let displayBranches = c.customBranches ? [...c.customBranches] : [];
+      let savedList = mySavedBranches[c.id] || [];
+      
+      savedList.forEach(savedBranch => {
+          if (!displayBranches.some(b => b.name === savedBranch)) {
+              displayBranches.push({ name: savedBranch, val: "Saved Option" });
+          }
+      });
+      
+      return buildCard(c, 'my', displayBranches);
+    }).join(''); 
+  }
+  
+  document.getElementById('myCount').textContent = myList.size;
+  document.getElementById('myBadge').textContent = myList.size+' saved';
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+tab).classList.add('active');
+  document.querySelector('.tab-btn.tab-'+tab).classList.add('active');
+  
+  if (tab === 'my') renderMyList();
+  else if (tab !== 'options') {
+    let currentFilter = 'all';
+    if (tab === 'iit') currentFilter = iitFilter;
+    if (tab === 'state') currentFilter = stateFilter;
+    renderGrid(activeTab, currentFilter, searchQ);
+  }
+}
+
+function switchOptSubTab(tabId) {
+  document.querySelectorAll('.opt-sub-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.target === tabId);
+  });
+  document.querySelectorAll('.opt-sub-grid').forEach(g => {
+      g.style.display = (g.id === 'grid-opt-' + tabId) ? 'grid' : 'none';
+  });
+}
+
+function renderSortedResults() {
+  const sortType = document.getElementById('opt-sort-select').value;
+  const tabs = ['iit', 'central', 'state', 'private'];
+
+  tabs.forEach(t => {
+    let arr = [...simulatedResults[t]];
+    
+    arr.sort((a, b) => {
+      let valA = sortType === 'college' ? a.cseSortVal : a.branchSortVal;
+      let valB = sortType === 'college' ? b.cseSortVal : b.branchSortVal;
+
+      // Group Percentile vs Rank logic cleanly
+      if (a.isPercentile && !b.isPercentile) return -1;
+      if (!a.isPercentile && b.isPercentile) return 1;
+      
+      if (valA === valB) return a.cName.localeCompare(b.cName);
+      return valA - valB;
+    });
+    
+    document.getElementById('grid-opt-' + t).innerHTML = arr.map(x => x.html).join('');
+  });
+}
+
+// --- FULL NATIVE ALGORITHM (HS/OS/AI QUOTAS) ---
+let globalDatabase = null;
+const collegeMapCache = {};
+
+// Helper: Smartly matches long JoSAA database names to our short UI card names
+function getCollegeByRow(row) {
+  if (row.college_id) return colleges.find(c => c.id == row.college_id);
+  const name = row.college_name || "";
+  if (!name) return null;
+  if (collegeMapCache[name]) return collegeMapCache[name];
+  
+  let match = colleges.find(c => c.name.toLowerCase() === name.toLowerCase());
+  if (!match) {
+      match = colleges.find(c => c.aliases && c.aliases.some(a => a.toLowerCase() === name.toLowerCase()));
+  }
+  if (!match) {
+      let cleanDbName = name.toLowerCase().replace(/,/g, '');
+      match = colleges.find(c => {
+          let cleanCName = c.name.toLowerCase();
+          if (cleanCName.startsWith('iit ')) return cleanDbName.includes('indian institute of technology') && cleanDbName.includes(cleanCName.replace('iit ','').trim());
+          if (cleanCName.startsWith('nit ')) return cleanDbName.includes('national institute of technology') && cleanDbName.includes(cleanCName.replace('nit ','').trim());
+          if (cleanCName.startsWith('iiit ')) return (cleanDbName.includes('information technology') || cleanDbName.includes('iiit')) && cleanDbName.includes(cleanCName.replace('iiit ','').trim());
+          return cleanDbName.includes(cleanCName);
+      });
+  }
+  collegeMapCache[name] = match || null;
+  return match;
+}
+
+async function calculateOptions(e) {
+  e.preventDefault();
+  
+  const examRows = document.querySelectorAll('.exam-row');
+  let hasInput = false;
+  
+  let examsArr = [];
+  let scoresArr = [];
+
+  examRows.forEach(row => {
+    let ex = row.querySelector('.opt-exam-select').value.toLowerCase();
+    let rank = parseFloat(row.querySelector('.opt-rank-input').value);
+    if (!isNaN(rank)) {
+       hasInput = true;
+       examsArr.push(ex);
+       scoresArr.push(rank);
+    }
+  });
+  
+  const cat = document.getElementById('opt-cat').value;
+  const gen = document.getElementById('opt-gen').value;
+  const userHomeState = document.getElementById('opt-state').value; // e.g. "OD", "MH", "None"
+
+  if (!hasInput) {
+    alert("Please enter at least one rank or percentile to search.");
+    return;
+  }
+
+  const btnPred = document.querySelector('.btn-pred');
+  const btnPredText = document.getElementById('btn-pred-text');
+  btnPredText.textContent = 'Loading Database...';
+  btnPred.disabled = true;
+
+  try {
+    if (!globalDatabase) {
+      const res = await fetch('database.json');
+      if (!res.ok) throw new Error("Could not find database.json");
+      globalDatabase = await res.json();
+    }
+    
+    simulatedResults = { iit: [], central: [], state: [], private: [] };
+    let totalMatches = 0;
+    
+    let matchedColleges = {};
+    let demographicCseCutoffs = {}; // We'll track true CSE cutoffs tailored specifically to the user's demographic to fix sorting & pill display
+    
+    // Core Filter Engine
+    globalDatabase.forEach(row => {
+      const c = getCollegeByRow(row);
+      if (!c) return; // Skip if we can't map this DB row to a UI card
+      
+      // 1. Exam Match (Support Multiple)
+      let dbExam = (row.exam || "").toLowerCase().trim();
+      if (dbExam === 'jee mains') dbExam = 'jee main';
+      if (dbExam === 'jee advanced') dbExam = 'jee adv';
+      
+      let userExamIdx = examsArr.indexOf(dbExam);
+      if (userExamIdx === -1 && !examsArr.includes('all')) return; 
+      const userScore = scoresArr[userExamIdx];
+      
+      // 2. Category Match
+      let mappedCat = cat.toUpperCase();
+      if (mappedCat === 'OBC') mappedCat = 'OBC-NCL';
+      if (mappedCat === 'GEN-EWS') mappedCat = 'GEN-EWS';
+      if ((row.category || "").toUpperCase() !== mappedCat) return;
+      
+      // 3. Gender Match
+      const dbGen = (row.gender || "").toLowerCase();
+      const formGen = gen.toLowerCase();
+      if (formGen === 'neutral' && !dbGen.includes('neutral')) return;
+      if (formGen === 'female' && !dbGen.includes('female')) return;
+
+      // 4. ALGORITHM: HS / OS / AI Quota Filter
+      const rowQuota = (row.Quota || "").toUpperCase();
+      let isEligibleQuota = false;
+      
+      if (rowQuota === 'AI') {
+          isEligibleQuota = true;
+      } else if (rowQuota === 'HS') {
+          isEligibleQuota = (c.state === userHomeState);
+      } else if (rowQuota === 'OS') {
+          isEligibleQuota = (c.state !== userHomeState);
+      } else {
+          if (rowQuota === userHomeState) isEligibleQuota = true;
+      }
+      
+      if (!isEligibleQuota) return;
+      
+      let isPerc = String(row.is_percentile).toUpperCase() === "TRUE" || row.is_percentile === true;
+      let cutoff = parseFloat(row.closing_rank);
+      if (isNaN(cutoff)) return;
+      
+      // -> Identify true Demographic CSE Cutoff early so sorting functions accurately later
+      const branchNameLower = (row.branch || "").toLowerCase();
+      const isCSE = branchNameLower.includes('computer science') || branchNameLower.includes('computer engineering');
+      if (isCSE) {
+          if (!demographicCseCutoffs[c.id]) demographicCseCutoffs[c.id] = [];
+          demographicCseCutoffs[c.id].push({ val: cutoff, isPerc: isPerc, quota: rowQuota });
+      }
+
+      // 5. Score / Rank Qualification
+      let qualifies = false;
+      if (isPerc) {
+          if (userScore >= cutoff) qualifies = true;
+      } else {
+          if (userScore <= cutoff) qualifies = true;
+      }
+      
+      if (qualifies) {
+          if (!matchedColleges[c.id]) matchedColleges[c.id] = [];
+          
+          if (!matchedColleges[c.id].some(b => b.name === row.branch && b.quota === rowQuota)) {
+              matchedColleges[c.id].push({
+                  name: row.branch,
+                  val: isPerc ? cutoff + '%ile' : cutoff.toLocaleString() + ' (' + rowQuota + ')',
+                  rawRankNum: cutoff,
+                  quota: rowQuota
+              });
+          }
+      }
+    });
+    
+    // Formatting a crisp demographic label for the CSE pill (e.g. "CSE (OBC ♀)")
+    let cseDemographicLabel = cat === 'Open' ? 'OPEN' : cat;
+    if (gen === 'Female') cseDemographicLabel += ' ♀';
+
+    // Convert logic matches to UI cards
+    for (const [colId, branches] of Object.entries(matchedColleges)) {
+      const c = colleges.find(x => x.id == colId);
+      if (c) {
+        let finalBranches = branches;
+        let showHSPill = false;
+        
+        if (userHomeState !== 'None') {
+            const hasHS = branches.some(b => b.quota === 'HS' || b.quota === userHomeState);
+            const hasOS = branches.some(b => b.quota === 'OS');
+            
+            // Strictly filter out AI/redundant options if a more specific HS/OS quota exists for this student
+            if (c.state === userHomeState && hasHS) {
+                finalBranches = branches.filter(b => b.quota === 'HS' || b.quota === userHomeState);
+                showHSPill = true;
+            } else if (c.state !== userHomeState && hasOS) {
+                finalBranches = branches.filter(b => b.quota === 'OS');
+            }
+        }
+        
+        const uniqueBranches = [];
+        finalBranches.forEach(b => {
+           if (!uniqueBranches.some(ub => ub.name === b.name && ub.quota === b.quota)) {
+               uniqueBranches.push(b);
+           }
+        });
+        
+        if (uniqueBranches.length === 0) continue;
+        
+        // ---- Find the precise CSE Cutoff specific to user demographic (Goal 1 & College Sorting logic)
+        let displayCse = c.cutoff;
+        let cseSortVal = 9999999;
+        let cseIsPerc = false;
+
+        if (demographicCseCutoffs[colId]) {
+            let cseOpts = demographicCseCutoffs[colId];
+            if (userHomeState !== 'None') {
+                const hasHS = cseOpts.some(b => b.quota === 'HS' || b.quota === userHomeState);
+                const hasOS = cseOpts.some(b => b.quota === 'OS');
+                if (c.state === userHomeState && hasHS) {
+                    cseOpts = cseOpts.filter(b => b.quota === 'HS' || b.quota === userHomeState);
+                } else if (c.state !== userHomeState && hasOS) {
+                    cseOpts = cseOpts.filter(b => b.quota === 'OS');
+                }
+            }
+            if (cseOpts.length > 0) {
+                // Find toughest CSE cutoff among exact demographic quota
+                cseOpts.sort((a,b) => a.isPerc ? b.val - a.val : a.val - b.val); 
+                displayCse = cseOpts[0].isPerc ? cseOpts[0].val + '%ile' : cseOpts[0].val.toLocaleString();
+                cseSortVal = cseOpts[0].isPerc ? (100 - cseOpts[0].val) : cseOpts[0].val; // (100 - %ile) standardizes lower val as "tougher"
+                cseIsPerc = cseOpts[0].isPerc;
+            }
+        }
+
+        // If no demographic CSE cutoff found, extract a standardized fallback from the college's general `c.cutoff` to prevent bugs in sorting
+        if (cseSortVal === 9999999) {
+            let fallbackVal = c.cutoff.toString().replace(/,/g, '');
+            if (fallbackVal.includes('%ile')) {
+                cseSortVal = 100 - parseFloat(fallbackVal);
+                cseIsPerc = true;
+            } else if (fallbackVal.includes('k')) {
+                cseSortVal = parseFloat(fallbackVal) * 1000;
+            } else {
+                cseSortVal = parseFloat(fallbackVal);
+            }
+            if (isNaN(cseSortVal)) cseSortVal = 9999999;
+        }
+
+        // ---- Find the toughest branch the user actually qualified for (Branch Sorting logic)
+        let toughestBranchSortVal = 9999999;
+        let branchIsPerc = uniqueBranches[0].val.includes('%ile');
+        uniqueBranches.forEach(b => {
+            let sVal = branchIsPerc ? (100 - b.rawRankNum) : b.rawRankNum;
+            if (sVal < toughestBranchSortVal) toughestBranchSortVal = sVal;
+        });
+        
+        totalMatches++;
+        simulatedResults[c.tab].push({
+          html: buildCard(c, 'options', uniqueBranches, true, showHSPill, { cseDisplay: displayCse, cseCat: cseDemographicLabel }),
+          cseSortVal: cseSortVal,
+          branchSortVal: toughestBranchSortVal,
+          isPercentile: branchIsPerc || cseIsPerc,
+          cName: c.name
+        });
+      }
+    }
+
+    const resArea = document.getElementById('opt-results-area');
+    const empty = document.getElementById('empty-options');
+
+    if (totalMatches === 0) {
+      resArea.style.display = 'none';
+      empty.style.display = 'block';
+      empty.innerHTML = `<div class="empty-emo">😕</div><div class="empty-t">No direct matches found</div><div class="empty-d">Try entering ranks for different exams or adjusting category limits.</div>`;
+    } else {
+      empty.style.display = 'none';
+      resArea.style.display = 'block';
+      
+      renderSortedResults();
+      
+      let firstPopulated = ['iit', 'central', 'state', 'private'].find(t => simulatedResults[t].length > 0);
+      if(firstPopulated) switchOptSubTab(firstPopulated);
+    }
+    
+  } catch (error) {
+    console.error("Local search error:", error);
+    alert("Error loading database.json. Check the console for details.");
+  } finally {
+    btnPredText.textContent = 'Predict My Colleges';
+    btnPred.disabled = false;
+  }
+}
+
+function filterCards(btn, tab, filter) {
+  if (tab === 'iit') iitFilter = filter;
+  else if (tab === 'state') stateFilter = filter;
+  
+  const filterBar = btn.parentElement;
+  filterBar.querySelectorAll('.fpill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  
+  renderGrid(tab, filter, searchQ);
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQ = this.value.trim();
+  if (activeTab !== 'my' && activeTab !== 'options') {
+    let currentFilter = 'all';
+    if (activeTab === 'iit') currentFilter = iitFilter;
+    if (activeTab === 'state') currentFilter = stateFilter;
+    renderGrid(activeTab, currentFilter, searchQ);
+  }
+});
+
+// ===== ONBOARDING POPUP LOGIC =====
+let currentOnboardingStep = 1;
+
+const onboardingSteps = [
+  {
+    stepNum: 1,
+    title: "Real Data, Real Results",
+    desc: "We use REAL DATA directly from JOSAA, this is not a predictor.",
+    content: `
+      <div class="feature-highlight">
+        <div class="feature-highlight-title">📊 Data Source</div>
+        <div class="feature-highlight-desc">All cutoff information is sourced directly from JOSAA, ensuring accuracy and reliability.</div>
+      </div>
+    `
+  },
+  {
+    stepNum: 2,
+    title: "Save Your Preferences",
+    desc: "Build your personalized college list easily.",
+    content: `
+      <div class="feature-highlight">
+        <div class="feature-highlight-title">⭐ How to Save</div>
+        <div class="feature-highlight-desc">Click the <strong>plus sign (+)</strong> on any college card to save it. You can save entire colleges or just specific branches.</div>
+      </div>
+      <div class="visual-demo">
+        <div class="visual-demo-text">Tap the plus button to save</div>
+        <div class="demo-icon">⊕</div>
+        <div style="font-size:0.75rem; color:var(--text-light); margin-top:0.4rem;">Located at the top-right of each college card</div>
+      </div>
+      <div class="feature-highlight">
+        <div class="feature-highlight-title">📋 View Your List</div>
+        <div class="feature-highlight-desc">Click the <strong>'My List'</strong> button in the top navigation to see all your saved colleges and branches.</div>
+      </div>
+    `
+  },
+  {
+    stepNum: 3,
+    title: "Add Personal Notes",
+    desc: "Keep track of your thoughts about each college.",
+    content: `
+      <div class="feature-highlight">
+        <div class="feature-highlight-title">📝 Text Editor Feature</div>
+        <div class="feature-highlight-desc">Each college card has a built-in text editor where you can save notes, observations, and important details about the college or branch.</div>
+      </div>
+      <div class="visual-demo">
+        <div class="visual-demo-text">Access notes directly on the college card</div>
+        <div class="demo-icon">✏️</div>
+        <div style="font-size:0.75rem; color:var(--text-light); margin-top:0.4rem;">Click to open the notes editor</div>
+      </div>
+    `
+  }
+];
+
+function showOnboarding() {
+  const hasSeenOnboarding = localStorage.getItem('collegeforyou_onboarding_seen');
+  if (!hasSeenOnboarding) {
+    currentOnboardingStep = 1;
+    displayOnboardingStep();
+    document.getElementById('onboardingOverlay').style.display = 'flex';
+  }
+}
+
+function displayOnboardingStep() {
+  const step = onboardingSteps[currentOnboardingStep - 1];
+  document.getElementById('stepNum').textContent = step.stepNum;
+  document.getElementById('modalTitle').textContent = step.title;
+  document.getElementById('modalDesc').textContent = step.desc;
+  document.getElementById('modalContent').innerHTML = step.content;
+  
+  // Update progress dots
+  document.querySelectorAll('.dot').forEach((dot, idx) => {
+    if (idx < currentOnboardingStep) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+  
+  // Update button text
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentOnboardingStep === 3) {
+    nextBtn.textContent = 'Got It! ✓';
+  } else {
+    nextBtn.textContent = 'Got It →';
+  }
+}
+
+function nextOnboardingStep() {
+  if (currentOnboardingStep < 3) {
+    currentOnboardingStep++;
+    displayOnboardingStep();
+  } else {
+    closeOnboarding();
+  }
+}
+
+function closeOnboarding() {
+  document.getElementById('onboardingOverlay').style.display = 'none';
+  localStorage.setItem('collegeforyou_onboarding_seen', 'true');
+}
+
+// Show onboarding when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(showOnboarding, 500);
+});
+renderGrid('iit', iitFilter, '');
+renderGrid('central', 'all', '');
+renderGrid('state', stateFilter, '');
+renderGrid('private', 'all', '');
+</script>
+
+<!-- Hidden Forms for Netlify Dashboard Integration -->
+<form name="exam-request" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="exam-name" />
+</form>
+<form name="feedback" netlify netlify-honeypot="bot-field" hidden>
+  <textarea name="message"></textarea>
+</form>
+
+<!-- ONBOARDING MODAL -->
+<div id="onboardingOverlay" class="onboarding-overlay" style="display:none;">
+  <div class="onboarding-modal">
+    <div class="modal-header">
+      <div class="modal-step-num" id="stepNum">1</div>
+      <h2 class="modal-title" id="modalTitle">Real Data, Real Results</h2>
+      <p class="modal-desc" id="modalDesc">We use REAL DATA directly from JOSAA, this is not a predictor.</p>
+    </div>
+    
+    <div class="modal-content" id="modalContent">
+      <div class="feature-highlight">
+        <div class="feature-highlight-title">📊 Data Source</div>
+        <div class="feature-highlight-desc">All cutoff information is sourced directly from JOSAA, ensuring accuracy and reliability.</div>
+      </div>
+    </div>
+
+    <div class="progress-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-primary-modal" id="nextBtn" onclick="nextOnboardingStep()">Got It →</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
